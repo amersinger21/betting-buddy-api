@@ -27,7 +27,10 @@ limit_stat_dict = {'pass_att': 'pass_att', 'pass_yards': 'pass_att', 'pass_td': 
                    'rec_longest': 'targets'}
 pass_stat_list = ['pass_att', 'pass_yards', 'pass_comp', 'pass_yards', 'pass_td', 'pass_longest']
 
+
+
 # GET ROUTES (PLAYER DATA)
+
 # Player Information
 @nfl.route('/nfl/player/info', methods=['GET'])
 def nfl_player_info():
@@ -93,6 +96,8 @@ def nfl_player_next_game():
     json_output = jsonify(json_output)
     json_output.headers.add("Access-Control-Allow-Origin", "*")
     return json_output
+
+
 
 
 # PASSING STAT ROUTES
@@ -426,7 +431,7 @@ def qb_stat_breakdown():
 
 
 
-# Passing Game Logs
+# PASSING GAME LOGS
 @nfl.route('/nfl/player/passing/game_logs', methods=['GET'])
 def player_game_logs():
     player_id = int(request.args.get('id', None))
@@ -726,6 +731,9 @@ def nfl_team_vs_position_logs():
     json_output = jsonify(json_output)
     json_output.headers.add("Access-Control-Allow-Origin", "*")
     return json_output
+
+
+
 
 
 
