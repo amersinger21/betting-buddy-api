@@ -1658,7 +1658,7 @@ def nfl_team_off_drives():
             values = list(json_dict.values())
 
             cursor.execute("""UPDATE nfl_team_offense_drives 
-                    SET games = %s, epa_per_play = %s, success_rate = %s, %s, points_per_game = %s, 
+                    SET games = %s, epa_per_play = %s, success_rate = %s, points_per_game = %s, 
                     total_points = %s, drives = %s, plays = %s, scoring_percentage = %s, to_percentage = %s, plays_per_drive = %s, 
                     yards_per_drive = %s, points_per_drive = %s, third_down_att = %s, third_down_conv = %s, third_down_conv_rate = %s, 
                     fourth_down_att = %s, fourth_down_conv = %s, fourth_down_conv_rate = %s
