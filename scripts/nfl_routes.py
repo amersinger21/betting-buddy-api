@@ -2000,7 +2000,7 @@ def nfl_team_qb_splits():
 
             cursor.execute("""UPDATE nfl_defense_qb_splits 
                     SET games = %s, qb_pass_comp = %s, qb_pass_att = %s,  qb_comp_percentage = %s, qb_pass_yards = %s, 
-                    qb_pass_td = %s, qb_rush_att = %s, = %s, qb_rush_yards = %s, qb_rush_td = %s
+                    qb_pass_td = %s, qb_rush_att = %s, qb_rush_yards = %s, qb_rush_td = %s
                     WHERE nfl_defense_qb_splits.team_id = %s AND nfl_defense_qb_splits.year = %s""",(values))
 
         connection.commit()
