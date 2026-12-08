@@ -52,11 +52,12 @@ def nfl_player_info():
 
     df_logs = pd.DataFrame(results, columns=df_columns).reset_index(drop=True)
 
-    json_output['player_name'] = str(df_logs['player_name'].values[0])
     json_output['player_id'] = int(df_logs['player_id'].values[0])
+    json_output['player_name'] = str(df_logs['player_name'].values[0])
     json_output['position'] = str(df_logs['position'].values[0])
-    json_output['team_id'] = int(df_logs['team_id'].values[0])
-    json_output['team_name'] = str(df_logs['team_name'].values[0])
+    json_output['age'] = int(df_logs['age'].values[0])
+    json_output['height'] = str(df_logs['height'].values[0])
+    json_output['weight'] = str(df_logs['weight'].values[0])
 
     json_output = jsonify(json_output)
     json_output.headers.add("Access-Control-Allow-Origin", "*")
