@@ -37,7 +37,7 @@ def nfl_player_info():
     player_id = int(request.args.get('id', None))
     json_output = {}
 
-    df_columns = ['team_id', 'team_name', 'player_id', 'player_name', 'position']
+    df_columns = ['player_name', 'id', 'player_id', 'team_id', 'position', 'age', 'height', 'weight']
 
     connection = create_connection()
     cursor = connection.cursor()
@@ -54,6 +54,7 @@ def nfl_player_info():
 
     json_output['player_id'] = int(df_logs['player_id'].values[0])
     json_output['player_name'] = str(df_logs['player_name'].values[0])
+    json_output['team_id'] = str(df_logs['team_id'].values[0])
     json_output['position'] = str(df_logs['position'].values[0])
     json_output['age'] = int(df_logs['age'].values[0])
     json_output['height'] = str(df_logs['height'].values[0])
