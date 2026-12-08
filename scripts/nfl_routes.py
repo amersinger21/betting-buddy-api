@@ -42,7 +42,7 @@ def nfl_player_info():
     connection = create_connection()
     cursor = connection.cursor()
 
-    player_query = f'''SELECT player_id, CONCAT(player.first_name, ' ', player.last_name) AS player_name, 
+    player_query = f'''SELECT CONCAT(player.first_name, ' ', player.last_name) AS player_name, 
                             nfl_active_roster.*
                        FROM player
 		                   JOIN nfl_active_roster ON nfl_active_roster.player_id = player.id
