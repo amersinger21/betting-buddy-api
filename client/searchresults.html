@@ -8,21 +8,41 @@
   </head>
   <body>
     <h1>Betting Buddy Results Page</h1>
-    <div id="summary">
-      <div id="first-row">
-        <div id="player-image" class="first-level"><h2>TO BE ADDED</h2></div>
-        <div id="player-info" class="first-level">
-          <p id="name"><strong>Name: </strong></p>
-          <p id="pos"><strong>Pos: </strong></p>
-          <p id="team"><strong>Team: </strong></p>
-        </div>
-        <!-- <div id="bet-summary-occur" class="first-level">
-          <div id="total-sum" class="bet-summary"><span class="bet-summary-span"><h3>Bet Summary</h3></span></div>
-          <div id="loc-sum" class="bet-summary"><span class="bet-summary-span"><h3>Location Summary</h3></span></div>
-          <div id="misc-sum" class="bet-summary"><span class="bet-summary-span"><h3>Misc Summary</h3></span></div>
-        </div>
-      </div>
-      <div id="second-row">
+    <!-- <div id="summary"> -->
+    <div id="first-row">
+      <fieldset class="container" id="player-info">
+        <legend><h2>Player Info</h2></legend>
+        <p><strong>Name: </strong></p>
+        <p><strong>Age: </strong></p>
+        <p><strong>Pos: </strong></p>
+        <p><strong>Team: </strong></p>
+      </fieldset>
+      <fieldset class="container">
+        <legend><h2>Player Bet</h2></legend>
+      </fieldset>
+      <fieldset class="container" id="next-opponent">
+        <legend><h2>Next Opponent</h2></legend>
+        <span>Team Name</span>
+        <span>Record</span>
+      </fieldset>
+      
+      <!-- <div id="player-info" class="first-level">
+        <p id="name"><strong>Name: </strong></p>
+        <p id="pos"><strong>Pos: </strong></p>
+        <p id="team"><strong>Team: </strong></p>
+      </div> -->
+      <!-- <div id="bet-summary-occur" class="first-level"-->
+        <!-- <div id="total-sum" class="bet-summary"><span class="bet-summary-span"><h3>Bet Summary</h3></span></div> -->
+      <!-- <div id="demographics">
+        <p>Name: </p>
+        <p>Age: </p>
+        <p>Team: </p>
+      </div> -->
+        <!-- <div id="loc-sum" class="bet-summary"><span class="bet-summary-span"><h3>Location Summary</h3></span></div>
+        <div id="misc-sum" class="bet-summary"><span class="bet-summary-span"><h3>Misc Summary</h3></span></div> -->
+    </div>
+      <!-- </div> -->
+      <!-- <div id="second-row">
         <div id="player-sum-container" class="second">
           <span class="second-span"><h3>Player Summary</h3></span>
           <div id="player-sum">
@@ -94,28 +114,28 @@
   const limitStat = statLimitDict[stat]
   let data;
 
-  async function summarySection(team_id) {
+  // async function summarySection(team_id) {
 
-    //=========================================PLAYER SECTION===============================================// 
-    const nextGameRequest = await fetch(`http://129.80.84.210/api/nfl/team/next_game?team_id=${team_id}`);
-    const nextGameData = await nextGameRequest.json();
-    const location = nextGameData['next_game_loc']
-    const oppId = nextGameData['next_opp']
+  //   //=========================================PLAYER SECTION===============================================// 
+  //   const nextGameRequest = await fetch(`http://129.80.84.210/api/nfl/team/next_game?team_id=${team_id}`);
+  //   const nextGameData = await nextGameRequest.json();
+  //   const location = nextGameData['next_game_loc']
+  //   const oppId = nextGameData['next_opp']
 
-    const playerInfoResponse = await fetch(`http://129.80.84.210/api/nfl/summary/player_info?id=${id}`);
-    const playerInfoData = await playerInfoResponse.json();
+  //   const playerInfoResponse = await fetch(`http://129.80.84.210/api/nfl/summary/player_info?id=${id}`);
+  //   const playerInfoData = await playerInfoResponse.json();
  
-    const startQbRequest = await fetch(`http://129.80.84.210/api/nfl/team/starting_qb?team_id=${team_id}`);
-    const startQbData = await startQbRequest.json();
-    const startingQB = startQbData['starting_qb']
+  //   const startQbRequest = await fetch(`http://129.80.84.210/api/nfl/team/starting_qb?team_id=${team_id}`);
+  //   const startQbData = await startQbRequest.json();
+  //   const startingQB = startQbData['starting_qb']
 
-    const betSummaryRequest = await fetch(
-      `http://129.80.84.210/api/nfl/summary/bet_occurrence_summary?id=${id}&stat=${stat}&operator=${operator}&value=${amount}&opp_id=${oppId}&loc=${location}&qb=${startingQB}`);
-    const betOccurrenceData = await betSummaryRequest.json();
+    // const betSummaryRequest = await fetch(
+    //   `http://129.80.84.210/api/nfl/summary/bet_occurrence_summary?id=${id}&stat=${stat}&operator=${operator}&value=${amount}&opp_id=${oppId}&loc=${location}&qb=${startingQB}`);
+    // const betOccurrenceData = await betSummaryRequest.json();
 
-    const playerAvgRequest = await fetch(
-      `http://129.80.84.210/api/nfl/summary/player_summary?id=${id}&stat=${stat}&opp_id=${oppId}`);
-    const playerAvgData = await playerAvgRequest.json();
+    // const playerAvgRequest = await fetch(
+    //   `http://129.80.84.210/api/nfl/summary/player_summary?id=${id}&stat=${stat}&opp_id=${oppId}`);
+    // const playerAvgData = await playerAvgRequest.json();
     
 
     // //=========================================TEAM ROUTES===============================================// 
@@ -474,10 +494,10 @@
     // Add away teams record
    
 
-    const homeHeader = document.createElement('span')
-    homeHeader.innerHTML = (`<strong>${homeTeam}</strong>`) 
-    awayTeamSect.appendChild(homeHeader)
-  }
+  //   const homeHeader = document.createElement('span')
+  //   homeHeader.innerHTML = (`<strong>${homeTeam}</strong>`) 
+  //   awayTeamSect.appendChild(homeHeader)
+  // }
 
 summarySection(nflIdArray[team])
  

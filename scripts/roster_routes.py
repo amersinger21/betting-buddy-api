@@ -10,9 +10,42 @@ roster = Blueprint("roster", __name__)
 #                  'MIA': 20, 'MIN': 21, 'NE': 22, 'NO': 23, 'NYG': 24, 'NYJ': 25, 'PHI': 26, 'PIT': 27, 'SEA': 28,
 #                  'SF': 29, 'TB': 30, 'TEN': 31, 'WAS': 32}
 
-@roster.route('/player_position', methods=['POST', 'PUT'])
+# @roster.route('/player_position', methods=['POST', 'PUT'])
+# def player_position():
+#     file = request.files['player_position']
+#
+#     # Read CSV data
+#     df = pd.read_csv(file)
+#
+#     for ind, row in df.iterrows():
+#         connection = create_connection()
+#         cursor = connection.cursor()
+#
+#
+#
+#
+#         if flask.request.method == 'POST':
+#             values = [row['player_id'], row['position']]
+#
+#             # execute sql query inserting into table
+#             cursor.execute(
+#                 "INSERT INTO positions (player_id, position) VALUES (%s, %s)",
+#                 (values))
+#
+#         elif flask.request.method == 'PUT':
+#             values = [row['position'], row['player_id']]
+#             cursor.execute("""UPDATE positions
+#                     SET position = %s
+#                     WHERE positions.player_id = %s""",(values))
+#         connection.commit()
+#         # print(f"{row['first_name']} {row['last_name']} has been added to player tabel.")
+#
+#     return f"roster table has been updated"
+
+
+@roster.route('/nfl_roster', methods=['POST'])
 def player_position():
-    file = request.files['player_position']
+    file = request.files['nfl_roster_template']
 
     # Read CSV data
     df = pd.read_csv(file)
@@ -21,22 +54,13 @@ def player_position():
         connection = create_connection()
         cursor = connection.cursor()
 
+        values = [row['player_id'], row['team_id'], row['position'], row['age'], row['height'], row['weight']]
 
+        # execute sql query inserting into table
+        cursor.execute(
+            "INSERT INTO nfl_active_roster (player_id, team_id, position, age, height, weight) VALUES (%s, %s, %s, %s, %s, %s)",
+            (values))
 
-
-        if flask.request.method == 'POST':
-            values = [row['player_id'], row['position']]
-
-            # execute sql query inserting into table
-            cursor.execute(
-                "INSERT INTO positions (player_id, position) VALUES (%s, %s)",
-                (values))
-
-        elif flask.request.method == 'PUT':
-            values = [row['position'], row['player_id']]
-            cursor.execute("""UPDATE positions 
-                    SET position = %s
-                    WHERE positions.player_id = %s""",(values))
         connection.commit()
         # print(f"{row['first_name']} {row['last_name']} has been added to player tabel.")
 

@@ -1,0 +1,33 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* .container {
+    border-width: 1px;
+    gap: 10px;
+    border-style: solid;
+    border-color: pink;
+} */
+
+#first-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+fieldset {
+    border: 1px solid #000;
+    flex-grow: .25;
+}
+
+.container legend {
+    border-width: 2px;
+    gap: 10px;
+    border-style: solid;
+    border-color: black;
+}
+
+#next-opponent {
+    display: grid;
+}
