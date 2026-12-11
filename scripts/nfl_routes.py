@@ -99,7 +99,39 @@ def nfl_player_next_game():
     json_output.headers.add("Access-Control-Allow-Origin", "*")
     return json_output
 
+@nfl.route('/nfl/game/standings', methods=['GET'])
+def nfl_team_standings():
+    team_id = int(request.args.get('team_id', None))
+    opp_id = int(request.args.get('opp_id', None))
+    json_output = {}
 
+    df_columns = ['year', 'team_id', 'wins', 'losses', 'ties', 'win_loss_percentage']
+
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    player_query = f'''SELECT year, team_id, wins, losses, ties, win_loss_percentage
+                       FROM nfl_standings
+                       WHERE (team_id = {opp_id} OR team_id = {team_id}) AND year = {nfl_current_year}'''
+    cursor.execute(player_query)
+    results = list(cursor.fetchall())
+
+    df_standings = pd.DataFrame(results, columns=df_columns).reset_index(drop=True)
+    df_team = df_standings[df_standings['team_id'] == team_id]
+    df_opp = df_standings[df_standings['team_id'] == opp_id]
+
+    json_output[team_id] = {'wins': df_team['wins'].values.tolist()[0],
+                            'losses': df_team['losses'].values.tolist()[0],
+                            'ties': df_team['ties'].values.tolist()[0],
+                            'win_loss_percentage': df_team['win_loss_percentage'].values.tolist()[0]}
+    json_output[opp_id] = {'wins': df_opp['wins'].values.tolist()[0],
+                            'losses': df_opp['losses'].values.tolist()[0],
+                            'ties': df_opp['ties'].values.tolist()[0],
+                            'win_loss_percentage': df_opp['win_loss_percentage'].values.tolist()[0]}
+
+    json_output = jsonify(json_output)
+    json_output.headers.add("Access-Control-Allow-Origin", "*")
+    return json_output
 
 
 # PASSING STAT ROUTES
