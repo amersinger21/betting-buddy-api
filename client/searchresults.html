@@ -4,29 +4,118 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <link rel="stylesheet" href="./results.css" />
   </head>
   <body>
-    <h1>BING</h1>
-    <div id="test">
+    <h1>Betting Buddy Results Page</h1>
+    <!-- <div id="summary"> -->
+    <div id="first-row">
+      <fieldset class="container" id="player-info">
+        <legend><h2>Player Info</h2></legend>
+        <p><strong>Name: </strong></p>
+        <p><strong>Age: </strong></p>
+        <p><strong>Pos: </strong></p>
+        <p><strong>Team: </strong></p> 
+        <p><strong>Ht: </strong></p> 
+        <p><strong>Wt: </strong></p> 
+      </fieldset>
+      <fieldset class="container" id="bet-info"> 
+        <legend><h2>Player Bet</h2></legend>
+        <p></p>
+      </fieldset>
+      <fieldset class="container" id="next-opponent">
+        <legend><h2>Next Opponent</h2></legend>
+        <p><strong> Name: </strong></p>
+        <p><strong>Record</strong></p>
+      </fieldset>
+      
+      <!-- <div id="player-info" class="first-level">
+        <p id="name"><strong>Name: </strong></p>
+        <p id="pos"><strong>Pos: </strong></p>
+        <p id="team"><strong>Team: </strong></p>
+      </div> -->
+      <!-- <div id="bet-summary-occur" class="first-level"-->
+        <!-- <div id="total-sum" class="bet-summary"><span class="bet-summary-span"><h3>Bet Summary</h3></span></div> -->
+      <!-- <div id="demographics">
+        <p>Name: </p>
+        <p>Age: </p>
+        <p>Team: </p>
+      </div> -->
+        <!-- <div id="loc-sum" class="bet-summary"><span class="bet-summary-span"><h3>Location Summary</h3></span></div>
+        <div id="misc-sum" class="bet-summary"><span class="bet-summary-span"><h3>Misc Summary</h3></span></div> -->
+    <!-- </div> -->
+      <!-- </div> -->
+      <!-- <div id="second-row">
+        <div id="player-sum-container" class="second">
+          <span class="second-span"><h3>Player Summary</h3></span>
+          <div id="player-sum">
+            <div id="sum-avg" class="player-sum-class"><span class="white-span"><strong>Total</strong></span></div>
+            <div id="sum-home" class="player-sum-class"><span class="white-span"><strong>Home</strong></span></div>
+            <div id="sum-away" class="player-sum-class"><span class="white-span"><strong>Away</strong></span></div>
+          </div>
+        </div>
+        <div id="team-sum" class="second"><span class="second-span"><h3>Team Summary</h3></span></div>
+        <div id="opp-sum" class="second"><span class="second-span"><h3>Opponent Summary</h3></span></div>
+      </div>
+      <div id="third-row">
+        <div id="table-container">
+            <h3>Last 5 Games</h3>
+            <table id="summary-logs" class="paddingBetweenCols">
+            </table>
+        </div>
+        <div id="next-game-container">
+          <h3>Next Game</h3>
+          <div id="next-game">
+            <div id="away-team"></div>
+            <div id="home-team"></div>
+          </div>
+        </div>
+      </div>
     </div>
+
+    <div id="button-container">
+      <button type="button" class="next-buttons" id=""><strong>Game Logs</strong></button>
+      <button type="button" class="next-buttons" id=""><strong>Player Bet Data</strong></button>
+      <button type="button" class="next-buttons" id=""><strong>Team Data</strong></button>
+      <button type="button" class="next-buttons" id=""><strong>Opponent Data</strong></button>
+    </div> -->
   </body>
 </html>
 
 <script>
-
-  nfl_teams = {'ARI': 1, 'ATL': 2, 'BAL': 3, 'BUF': 4, 'CAR': 5, 'CHI': 6, 'CIN': 7, 'CLE': 8, 'DAL': 9, 'DEN': 10,
+  const nflIdArray = {'ARI': 1, 'ATL': 2, 'BAL': 3, 'BUF': 4, 'CAR': 5, 'CHI': 6, 'CIN': 7, 'CLE': 8, 'DAL': 9, 'DEN': 10,
                  'DET': 11, 'GB': 12, 'HOU': 13, 'IND': 14, 'JAX': 15, 'KC': 16, 'LAC': 17, 'LAR': 18, 'LV': 19,
                  'MIA': 20, 'MIN': 21, 'NE': 22, 'NO': 23, 'NYG': 24, 'NYJ': 25, 'PHI': 26, 'PIT': 27, 'SEA': 28,
                  'SF': 29, 'TB': 30, 'TEN': 31, 'WAS': 32}
-  let params = new URLSearchParams(document.location.search);
-  console.log(params)
-  console.log(params.toString())
+  const nflTeamArray = {1: 'ARI', 2: 'ATL', 3: 'BAL', 4: 'BUF', 5: 'CAR', 6: 'CHI', 7: 'CIN', 8: 'CLE', 9: 'DAL', 10: 'DEN', 
+    11: 'DET', 12: 'GB', 13: 'HOU', 14: 'IND', 15: 'JAX', 16: 'KC', 17: 'LAC', 18: 'LAR', 19: 'LV', 20: 'MIA', 21: 'MIN', 
+    22: 'NE', 23: 'NO', 24: 'NYG', 25: 'NYJ', 26: 'PHI', 27: 'PIT', 28: 'SEA', 29: 'SF', 30: 'TB', 31: 'TEN', 32: 'WAS'}
+  const yearArray = {'current': 2025, 'prior': 2024, 'third': 2023, 'fourth': 2022, 'fifth': 2021}
 
+
+  const passArray = ['pass_att', 'pass_yards', 'pass_td', 'pass_comp', 'pass_longest']
+  const rushArray = ['rush_att', 'rush_yards', 'rush_td', 'rush_longest']
+  const recArray = ['rec', 'targets', 'rec_yards', 'rec_td', 'rec_longest']
+  
+  // Initialize object variables
+  statLimitDict = {'pass_att': 'Pass Att', 'pass_yards': 'Pass Att', 'pass_td': 'Pass Att', 'pass_comp': 'Pass Att',
+              'pass_longest': 'Pass Att', 'rush_att': 'Rush Att','rush_yards': 'Rush Att', 'rush_td': 'Rush Att', 
+              'rush_longest': 'Rush Att', 'rec': 'Targets', 'targets': 'Targets', 'rec_yards': 'Targets', 'rec_td': 'Targets', 
+              'rec_longest': 'Targets'}
+  statDict = {'pass_att': 'Passing Att', 'pass_yards': 'Passing Yards', 'pass_td': 'Passing TD', 'pass_comp': 'Passing Completions', 
+              'pass_longest': 'Longest Pass', 'rush_att': 'Rushing Att','rush_yards': 'Rushing Yards', 'rush_td': 'Rushing TD', 
+              'rush_longest': 'Longest Rush', 'rec': 'Receptions', 'targets': 'Targets', 'rec_yards': 'Receiving Yards', 'rec_td': 'Receiving TD', 
+              'rec_longest': 'Longest Reception'}
+  operatorDict = {'over': 'Over', 'under': 'Under'}
+  
+  let params = new URLSearchParams(document.location.search);
+  // Initialize the query variables
   const id = params.get("id");
   const stat = params.get("stat");
   const team = params.get('team')
   const operator = params.get("operator");
   const amount = params.get("amount");
+  const limitStat = statLimitDict[stat]
   let data;
 
   console.log(id)
@@ -39,8 +128,8 @@
   const statName = document.querySelector("#statName");
   const statResult = document.querySelector("#statResult");
 
-  console.log(statName)
-  console.log(statResult)
+  // console.log(statName)
+  // console.log(statResult)
 
   // console.log(nfl_teams[team])
   // let startQB = {};
@@ -61,30 +150,110 @@
 
     // Get player information
     const playerInfoResponse = await fetch(
-      `http://129.80.84.210/api/nfl/summary/player_info?id=${id}`
+      `http://129.80.84.210/api/nfl/player/info?id=${id}`
     );
     const playerInfoData = await playerInfoResponse.json();
 
+    // Get next opponent information
+    const nextOpponentResponse = await fetch(
+      `http://129.80.84.210/api/nfl/player/next_game?team_id=${team_id}`
+    );
+    const nextGameData = await nextOpponentResponse.json();
+
     // located body tag and create div element and then two p elements and pupulate with name / pos / team
     bodyTag = document.querySelector('body')
-    let divTag = document.createElement("div");
-    divTag.id = 'player-info'. // add id to div tag
-    bodyTag.appendChild(divTag)
+    // const playerInfoElement = document.querySelector('#player-info');
+    const playerInfoElements = document.querySelectorAll('#player-info p');
+    const betSummaryElements = document.querySelectorAll('#bet-info p');
+    const nextOppElements = document.querySelectorAll('#next-opponent p');
+    
+    // let divTag = document.createElement("div");
+    // bodyTag.appendChild(divTag)
+    // divTag.id = 'first-row' // add id to div tag
+    const playerName = playerInfoElements[0];
+    const playerAge = playerInfoElements[1];
+    const playerPos = playerInfoElements[2];
+    const playerTeam = playerInfoElements[3];
+    const playerHeight = playerInfoElements[4];
+    const playerWeight = playerInfoElements[5];
 
-    let playerNameTag = document.createElement("p");
-    playerNameTag.classList.add("info-class")
-    playerNameTag.innerHTML = `Name: ${playerInfoData['player_name']}`
-    divTag.appendChild(playerNameTag)
 
-    let playerPosTag = document.createElement("p");
-    playerNameTag.classList.add("info-class")
-    playerPosTag.innerHTML = `Pos: ${playerInfoData['player_position']}`
-    divTag.appendChild(playerPosTag)
+    const betInfo = betSummaryElements[0];  
 
-    let playerTeamTag = document.createElement("p");
-    playerTeamTag.classList.add("info-class")
-    playerTeamTag.innerHTML = `Team: ${playerInfoData['player_team_name']}`
-    divTag.appendChild(playerTeamTag)
+    const nextTeam = nextOppElements[0];
+    const nextTeamRecord = nextOppElements[1];  
+
+    
+
+    // Check whether player is home or away and get opponent
+    let homeTeam = nextGameData['home_id']
+    let awayTeam = nextGameData['away_id']
+    let opponentId = 0
+    if (homeTeam = team_id) {
+      opponentId = awayTeam;
+    } else {
+      opponentId = homeTeam;
+    }
+    const opponentName = nflTeamArray[opponentId]
+
+ 
+    // add HTML to p tags
+    playerName.append(`${playerInfoData['player_name']}`)
+    playerAge.append(`${playerInfoData['age']}`)
+    playerPos.append(`${playerInfoData['position']}`)
+    playerTeam.append(`${playerInfoData['team_id']}`)
+    playerHeight.append(`${playerInfoData['height']}`)
+    playerWeight.append(`${playerInfoData['weight']}`)
+
+    betInfo.append(`${operatorDict[operator]} ${amount} ${statDict[stat]}`)
+
+    nextTeam.append(opponentName)
+    // nextTeamRecord.append(`${nextGameData['weight']}`)
+
+    // playerAge.innerHTML = `<strong>Age:</strong> ${playerInfoData['age']}`
+    // playerPos.innerHTML = `<strong>Pos:</strong> ${playerInfoData['position']}`
+    // playerTeam.innerHTML = `<strong>Team:</strong> ${playerInfoData['team_id']}`
+    // playerHeight.innerHTML = `<strong>Ht:</strong> ${playerInfoData['height']}`
+    // playerWeight.innerHTML = `<strong>Wt:</strong>: ${playerInfoData['weight']}`
+
+    // Add p elements to player-info fieldset
+    // playerInfoElement.appendChild(playerName)
+    // playerInfoElement.appendChild(playerPos)
+    // playerInfoElement.appendChild(playerTeam)
+    // playerInfoElement.appendChild(playerAge)
+    // playerInfoElement.appendChild(playerHeight)
+    // playerInfoElement.appendChild(playerWeight)
+
+    
+    // Create span tags for opponent fieldset
+    // let opponentName = document.createElement("span");
+    // let opponentRec = document.createElement("span");
+
+    // // add HTML to span tags
+    // opponentName.innerHTML = `<strong>TEAM NAME</strong> ${playerInfoData['player_name']}`
+    // opponentRec.innerHTML = `<strong>RECORD:</strong> ${playerInfoData['age']}`
+
+    // // Add span elements to next-opponent fieldset
+    // fieldsetOpponent.appendChild(opponentName)
+    // fieldsetOpponent.appendChild(opponentRec)
+
+
+
+
+    // let playerNameTag = document.createElement("p");
+    // playerNameTag.classList.add("info-class")
+    // playerNameTag.innerHTML = `Name: ${playerInfoData['player_name']}`
+    // divTag.appendChild(playerNameTag)
+
+    // let playerPosTag = document.createElement("p");
+    // playerNameTag.classList.add("info-class")
+    // playerPosTag.innerHTML = `Pos: ${playerInfoData['player_position']}`
+    // divTag.appendChild(playerPosTag)
+
+    // let playerTeamTag = document.createElement("p");
+    // playerTeamTag.classList.add("info-class")
+    // playerTeamTag.innerHTML = `Team: ${playerInfoData['player_team_name']}`
+    // divTag.appendChild(playerTeamTag)
 
 
 
@@ -93,6 +262,6 @@
     return data
   }
 
-  playerResults(nfl_teams[team])
+  playerResults(nflIdArray[team])
 </script>
 
