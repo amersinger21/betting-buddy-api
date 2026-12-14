@@ -150,19 +150,19 @@ def nfl_pass_stat_occurrence():
     if operator == 'under':
         symb = '<'
 
-    json_output = {2016: {'hit_count':0, 'hit_percentage': 0.0},
-                   2017: {'hit_count':0, 'hit_percentage': 0.0},
-                   2018: {'hit_count':0, 'hit_percentage': 0.0},
-                   2019: {'hit_count':0, 'hit_percentage': 0.0},
-                   2020: {'hit_count':0, 'hit_percentage': 0.0},
-                   2021: {'hit_count':0, 'hit_percentage': 0.0},
-                   2022: {'hit_count':0, 'hit_percentage': 0.0},
-                   2023: {'hit_count':0, 'hit_percentage': 0.0},
-                   2024: {'hit_count':0, 'hit_percentage': 0.0},
-                   2025: {'hit_count':0, 'hit_percentage': 0.0},
-                   2026: {'hit_count':0, 'hit_percentage': 0.0}}
+    json_output = {2016: {'hit_count':0, 'hit_percentage': 0.0, 'total_games': 0},
+                   2017: {'hit_count':0, 'hit_percentage': 0.0, 'total_games': 0},
+                   2018: {'hit_count':0, 'hit_percentage': 0.0, 'total_games': 0},
+                   2019: {'hit_count':0, 'hit_percentage': 0.0, 'total_games': 0},
+                   2020: {'hit_count':0, 'hit_percentage': 0.0, 'total_games': 0},
+                   2021: {'hit_count':0, 'hit_percentage': 0.0, 'total_games': 0},
+                   2022: {'hit_count':0, 'hit_percentage': 0.0, 'total_games': 0},
+                   2023: {'hit_count':0, 'hit_percentage': 0.0, 'total_games': 0},
+                   2024: {'hit_count':0, 'hit_percentage': 0.0, 'total_games': 0},
+                   2025: {'hit_count':0, 'hit_percentage': 0.0, 'total_games': 0},
+                   2026: {'hit_count':0, 'hit_percentage': 0.0, 'total_games': 0},}
 
-    df_columns = ['player_name', 'year', 'hit_percentage', 'hit_count', 'game_count']
+    df_columns = ['player_name', 'year', 'hit_percentage', 'hit_count', 'total_games']
 
     # GET ALL GAME LOGS - Create a query, cursor and result list. Loop through list and merge to create 'df_all_games'
     connection = create_connection()
@@ -212,7 +212,7 @@ def nfl_pass_stat_occurrence():
     loop_years = df_logs['year'].values.tolist()
     for year in loop_years:
         json_output[year]['hit_percentage'] = df_logs[df_logs['year'] == year]['hit_percentage'].tolist()[0]
-        json_output[year]['total_games'] = df_logs[df_logs['year'] == year]['game_count'].tolist()[0]
+        json_output[year]['total_games'] = df_logs[df_logs['year'] == year]['total_games'].tolist()[0]
         json_output[year]['hit_count'] = df_logs[df_logs['year'] == year]['hit_count'].tolist()[0]
 
     json_output = jsonify(json_output)
