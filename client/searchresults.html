@@ -202,10 +202,13 @@
     let homeTeam = nextGameData['home_id']
     let awayTeam = nextGameData['away_id']
     let opponentId = 0
+    let location = ''
     if (homeTeam = team_id) {
       opponentId = awayTeam;
+      location = 'home_id'
     } else {
       opponentId = homeTeam;
+      location = 'away_id'
     }
     const opponentName = nflTeamArray[opponentId]
 
@@ -215,6 +218,13 @@
     );
     const betOccurrenceData = await betOccurrenceResponse.json();
     const currentYearOccurrence = `${betOccurrenceData[2026]['hit_percentage']}%`
+
+    // Get bet occurrence location information
+    const betOccurrenceResponseHomeAway = await fetch(
+      `http://129.80.84.210/api/nfl/player/pass_stats?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&split=home_away&location=${location}`
+    );
+    const betOccurrenceDataHomeAway = await betOccurrenceResponseHomeAway.json();
+    const currentYearOccurrenceHomeAway = `${betOccurrenceDataHomeAway[2026]['hit_percentage']}%`
   
     // Get team in games standings
     const teamsStandingsResponse = await fetch(
@@ -268,7 +278,11 @@
     const currentBetData = document.querySelectorAll('#player-occurrence-curr p');
 
     const currentOccurrence = currentBetData[0];
+    const locationOccurrence = currentBetData[1];
+    
     currentOccurrence.append(`${betOccurrenceData[2026]['hit_count']} of ${betOccurrenceData[2026]['total_games']} (${currentYearOccurrence}%)`)
+    locationOccurrence.append(`${betOccurrenceDataHomeAway[2026]['hit_count']} of ${betOccurrenceDataHomeAway[2026]['total_games']} (${currentYearOccurrenceHomeAway}%)`)
+    
 
     console.log(currentBetData)
 
