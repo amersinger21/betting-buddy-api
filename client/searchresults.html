@@ -225,7 +225,24 @@
     );
     const betOccurrenceDataHomeAway = await betOccurrenceResponseHomeAway.json();
     const currentYearOccurrenceHomeAway = `${betOccurrenceDataHomeAway[2026]['hit_percentage']}%`
+
+    // Get bet occurrence stadium_type information
+    const betOccurrenceResponseStadium = await fetch(
+      `http://129.80.84.210/api/nfl/player/pass_stats?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&split=stadium&team_id=${team_id}`
+    );
+    const betOccurrenceDataStadium = await betOccurrenceResponseStadium.json();
+    const currentYearOccurrenceStadium = `${betOccurrenceDataStadium[2026]['hit_percentage']}%`
   
+    // Get bet occurrence vs opponent information
+    const betOccurrenceResponseOpp = await fetch(
+      `http://129.80.84.210/api/nfl/player/pass_stats?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&split=opponent`
+    );
+    const betOccurrenceDataOpp= await betOccurrenceResponseOpp.json();
+    const hitsVsOpp = betOccurrenceDataOpp[2026]['hit_count'] + betOccurrenceDataOpp[2025]['hit_count'] + betOccurrenceDataOpp[2024]['hit_count'] + betOccurrenceDataOpp[2023]['hit_count'] + betOccurrenceDataOpp[2022]['hit_count']
+    const gamesVsOpp =  betOccurrenceDataOpp[2026]['total_games'] + betOccurrenceDataOpp[2025]['total_games'] + betOccurrenceDataOpp[2024]['total_games'] + betOccurrenceDataOpp[2023]['total_games'] + betOccurrenceDataOpp[2022]['total_games']
+    console.log(betOccurrenceDataOpp[2025]['hit_count'])
+    console.log(gamesVsOpp)
+
     // Get team in games standings
     const teamsStandingsResponse = await fetch(
       `http://129.80.84.210/api/nfl/game/standings?team_id=${team_id}&opp_id=${opponentId}`
@@ -279,10 +296,11 @@
 
     const currentOccurrence = currentBetData[0];
     const locationOccurrence = currentBetData[1];
-    
+    const stadiumOccurrence = currentBetData[2];
+
     currentOccurrence.append(`${betOccurrenceData[2026]['hit_count']} of ${betOccurrenceData[2026]['total_games']} (${currentYearOccurrence}%)`)
     locationOccurrence.append(`${betOccurrenceDataHomeAway[2026]['hit_count']} of ${betOccurrenceDataHomeAway[2026]['total_games']} (${currentYearOccurrenceHomeAway}%)`)
-    
+    stadiumOccurrence.append(`${betOccurrenceDataStadium[2026]['hit_count']} of ${betOccurrenceDataStadium[2026]['total_games']} (${currentYearOccurrenceStadium}%)`)
 
     console.log(currentBetData)
 
