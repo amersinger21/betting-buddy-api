@@ -144,7 +144,7 @@ def nfl_pass_stat_occurrence():
     opp_id = int(request.args.get('opp_id', None))
     split = request.args.get('split', None)
     location = request.args.get('location', None)
-    stad_type = request.args.get('stadium', None)
+    team_id = request.args.get('team_id', None)
 
     symb = '>='
     if operator == 'under':
@@ -181,7 +181,7 @@ def nfl_pass_stat_occurrence():
                             OR (team.id = nfl_games.away_id AND nfl_games.home_id = {opp_id}))"""
     elif split == 'stadium':
         where_clause = f"""WHERE nfl_player_passing.player_id = {player_id} 
-                                AND stadium.stadium_type = '{stad_type}'"""
+                                AND stadium.team_id = '{team_id}'"""
     else:
         where_clause = f"""WHERE (nfl_player_passing.player_id = {player_id})
                             AND nfl_games.year >= 2022"""
@@ -200,6 +200,8 @@ def nfl_pass_stat_occurrence():
 	                          player ON player.id = nfl_player_passing.player_id
                         JOIN
 	                          team ON team.id = nfl_player_passing.team_id
+                        JOIN
+	                          stadium ON stadium.team_id = nfl_player_passing.team_id
                         {where_clause}
                         group by year'''
     cursor.execute(player_query)

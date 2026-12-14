@@ -7,7 +7,18 @@
     <link rel="stylesheet" href="./results.css" />
   </head>
   <body>
-    <h1>Betting Buddy Results Page</h1>
+    <header>
+      <h1>Betting Buddy Results Page</h1>
+      <nav class="navbar">
+        <!-- <a href="#home" class="logo">MySite</a> -->
+        <a href="#home" class="active">Home</a>
+        <a href="#football">Football</a>
+        <a href="#basketball">Basketball</a>
+        <a href="#hockey">Hockey</a>
+        <a href="#baseball">Baseball</a>
+        <a href="#soccter">Soccer</a>
+      </nav>
+    </header>
     <!-- <div id="summary"> -->
     <div id="first-row">
       <fieldset class="container" id="player-info">
@@ -15,32 +26,62 @@
         <p><strong>Name: </strong></p>
         <p><strong>Age: </strong></p>
         <p><strong>Pos: </strong></p>
-        <p><strong>Team: </strong></p>
+        <p><strong>Team: </strong></p> 
+        <p><strong>Ht: </strong></p> 
+        <p><strong>Wt: </strong></p> 
       </fieldset>
-      <fieldset class="container">
+      <fieldset class="container" id="bet-info"> 
         <legend><h2>Player Bet</h2></legend>
+        <p></p>
+        <p>2026 Hit Percentage: </p>
       </fieldset>
       <fieldset class="container" id="next-opponent">
         <legend><h2>Next Opponent</h2></legend>
-        <span>Team Name</span>
-        <span>Record</span>
+        <p><strong> Name: </strong></p>
+        <p><strong>Record</strong></p>
       </fieldset>
-      
-      <!-- <div id="player-info" class="first-level">
-        <p id="name"><strong>Name: </strong></p>
-        <p id="pos"><strong>Pos: </strong></p>
-        <p id="team"><strong>Team: </strong></p>
-      </div> -->
-      <!-- <div id="bet-summary-occur" class="first-level"-->
-        <!-- <div id="total-sum" class="bet-summary"><span class="bet-summary-span"><h3>Bet Summary</h3></span></div> -->
-      <!-- <div id="demographics">
-        <p>Name: </p>
-        <p>Age: </p>
-        <p>Team: </p>
-      </div> -->
-        <!-- <div id="loc-sum" class="bet-summary"><span class="bet-summary-span"><h3>Location Summary</h3></span></div>
-        <div id="misc-sum" class="bet-summary"><span class="bet-summary-span"><h3>Misc Summary</h3></span></div> -->
     </div>
+
+    <div id="sections">
+      <div class="page-section">
+        <a href="#player-section">Player</a>
+      </div>
+      <div class="page-section">
+        <a href="#team">Team</a>
+      </div>
+      <div class="page-section">
+        <a href="#opponent">Opponent</a>
+      </div>
+      <div class="page-section">
+        <a href="#league">League</a>
+      </div>
+    </div>
+
+    <div id='player-section'>
+      <h2>Player Name</h2>
+      <div id="player-occurrence-curr">
+        <fieldset class="player-stats" id="player-occurrence-curr">
+          <legend><h2>2026</h2></legend>
+          <p><strong>Bet Occurrence: </strong></p>
+          <p><strong>Bet Occurrence at H/A </strong></p>
+          <p><strong>Bet Occurrence Outdoor/Indoor </strong></p>
+          <p><strong>Bet Occurrence vs Opponent: </strong></p> 
+        </fieldset>
+        <div class="player-logs"></div>
+      </div>
+
+      <div id="player-occurrence-past">
+        <div class="player-stats"></div>
+        <div class="player-logs"></div>
+      </div>
+      <div id="player-occurrence-third">
+        <div class="player-stats"></div>
+        <div class="player-logs"></div>
+      </div>
+      
+    </div>
+
+    <!-- </div> -->
       <!-- </div> -->
       <!-- <div id="second-row">
         <div id="player-sum-container" class="second">
@@ -99,10 +140,11 @@
               'pass_longest': 'Pass Att', 'rush_att': 'Rush Att','rush_yards': 'Rush Att', 'rush_td': 'Rush Att', 
               'rush_longest': 'Rush Att', 'rec': 'Targets', 'targets': 'Targets', 'rec_yards': 'Targets', 'rec_td': 'Targets', 
               'rec_longest': 'Targets'}
-  statDict = {'pass_att': 'Pass Att', 'pass_yards': 'Pass Yard', 'pass_td': 'Pass TD', 'pass_comp': 'Pass Completions', 
-              'pass_longest': 'Longest Pass', 'rush_att': 'Rush Att','rush_yards': 'Rush Yard', 'rush_td': 'Rush TD', 
-              'rush_longest': 'Longest Rush', 'rec': 'Receptions', 'targets': 'Targets', 'rec_yards': 'Rec Yard', 'rec_td': 'Rec TD', 
-              'rec_longest': 'Longest Catch'}
+  statDict = {'pass_att': 'Passing Att', 'pass_yards': 'Passing Yards', 'pass_td': 'Passing TD', 'pass_comp': 'Passing Completions', 
+              'pass_longest': 'Longest Pass', 'rush_att': 'Rushing Att','rush_yards': 'Rushing Yards', 'rush_td': 'Rushing TD', 
+              'rush_longest': 'Longest Rush', 'rec': 'Receptions', 'targets': 'Targets', 'rec_yards': 'Receiving Yards', 'rec_td': 'Receiving TD', 
+              'rec_longest': 'Longest Reception'}
+  operatorDict = {'over': 'Over', 'under': 'Under'}
   
   let params = new URLSearchParams(document.location.search);
   // Initialize the query variables
@@ -110,397 +152,202 @@
   const stat = params.get("stat");
   const team = params.get('team')
   const operator = params.get("operator");
-  const amount = params.get("amount");
+  const value = params.get("amount");
   const limitStat = statLimitDict[stat]
   let data;
 
-  // async function summarySection(team_id) {
+  console.log(id)
+  console.log(stat)
+  console.log(team)
+  console.log(operator)
+  console.log(value)
 
-  //   //=========================================PLAYER SECTION===============================================// 
-  //   const nextGameRequest = await fetch(`http://129.80.84.210/api/nfl/team/next_game?team_id=${team_id}`);
-  //   const nextGameData = await nextGameRequest.json();
-  //   const location = nextGameData['next_game_loc']
-  //   const oppId = nextGameData['next_opp']
+  // What is this referencing? Are they just not built yet?
+  const statName = document.querySelector("#statName");
+  const statResult = document.querySelector("#statResult");
 
-  //   const playerInfoResponse = await fetch(`http://129.80.84.210/api/nfl/summary/player_info?id=${id}`);
-  //   const playerInfoData = await playerInfoResponse.json();
- 
-  //   const startQbRequest = await fetch(`http://129.80.84.210/api/nfl/team/starting_qb?team_id=${team_id}`);
-  //   const startQbData = await startQbRequest.json();
-  //   const startingQB = startQbData['starting_qb']
+  // console.log(statName)
+  // console.log(statResult)
 
-    // const betSummaryRequest = await fetch(
-    //   `http://129.80.84.210/api/nfl/summary/bet_occurrence_summary?id=${id}&stat=${stat}&operator=${operator}&value=${amount}&opp_id=${oppId}&loc=${location}&qb=${startingQB}`);
-    // const betOccurrenceData = await betSummaryRequest.json();
+  // console.log(nfl_teams[team])
+  // let startQB = {};
+  async function playerResults(team_id) {
+    // const response = await fetch(
+    //   `http://129.80.84.210/api/nfl/team/starting_qb?team_id=${team_id}`
+    // );
 
-    // const playerAvgRequest = await fetch(
-    //   `http://129.80.84.210/api/nfl/summary/player_summary?id=${id}&stat=${stat}&opp_id=${oppId}`);
-    // const playerAvgData = await playerAvgRequest.json();
-    
+    // const json = await response.json();
 
-    // //=========================================TEAM ROUTES===============================================// 
+    // data = json;
+    // startQB = data['starting_qb']
+    // divTest = document.getElementById('test');
 
-    // const teamSummaryRequest = await fetch(`http://129.80.84.210/api/nfl/summary/team_summary?team_id=${nflIdArray[team]}&stat=${stat}`);
-    // const teamSummaryData = await teamSummaryRequest.json();
+    // let pTag = document.createElement("p");
+    // divTest.appendChild(pTag);
+    // divTest.innerText = `Starting QB: ${startQB}`;
 
-    // const teamRankSummaryRequest = await fetch(`http://129.80.84.210/api/nfl/summary/team_rank_summary?team_id=${nflIdArray[team]}&stat=${stat}`);
-    // const teamRankSummaryData = await teamRankSummaryRequest.json();
+    // Get player information
+    const playerInfoResponse = await fetch(
+      `http://129.80.84.210/api/nfl/player/info?id=${id}`
+    );
+    const playerInfoData = await playerInfoResponse.json();
 
-    // const oppSummaryRequest = await fetch(`http://129.80.84.210/api/nfl/summary/opponent_summary?opp_id=${oppId}&stat=${stat}`);
-    // const oppSummaryData = await oppSummaryRequest.json();
+    // Get next opponent information
+    const nextOpponentResponse = await fetch(
+      `http://129.80.84.210/api/nfl/player/next_game?team_id=${team_id}`
+    );
+    const nextGameData = await nextOpponentResponse.json();
 
-    // const oppRankSummaryRequest = await fetch(`http://129.80.84.210/api/nfl/summary/opponent_rank_summary?opp_id=4&stat=${stat}`);
-    // const oppRankSummaryData = await oppRankSummaryRequest.json();
+    // Check whether player is home or away and get opponent ID
+    let homeTeam = nextGameData['home_id']
+    let awayTeam = nextGameData['away_id']
+    let opponentId = 0
+    let location = ''
+    if (homeTeam = team_id) {
+      opponentId = awayTeam;
+      location = 'home_id'
+    } else {
+      opponentId = homeTeam;
+      location = 'away_id'
+    }
+    const opponentName = nflTeamArray[opponentId]
 
-    // const logSummaryRequest = await fetch(`http://129.80.84.210/api/nfl/summary/game_logs_summary?id=${id}&stat=${stat}`);
-    // const logSummaryData = await logSummaryRequest.json();
+    // Get bet occurrence information
+    const betOccurrenceResponse = await fetch(
+      `http://129.80.84.210/api/nfl/player/pass_stats?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&split=bing`
+    );
+    const betOccurrenceData = await betOccurrenceResponse.json();
+    const currentYearOccurrence = `${betOccurrenceData[2026]['hit_percentage']}%`
 
-    // const startingLineupRequest = await fetch(`http://129.80.84.210/api/nfl/team/starting_lineup?team_id=${team_id}`);
-    // const startingLineupData = await startingLineupRequest.json();
-
-    // const teamRecordRequest = await fetch(`http://129.80.84.210/api/nfl/summary/record?team_id=${team_id}`);
-    // const teamRecordData = await teamRecordRequest.json();
-
-    // const oppRecordRequest = await fetch(`http://129.80.84.210/api/nfl/summary/record?team_id=${oppId}`);
-    // const oppRecordData = await oppRecordRequest.json();
-
-
-    // // Initialize function variables
-    // if (rushArray.includes(stat)) {
-    //     statType = 'rushing'
-    //   }
-    // else if (recArray.includes(stat)) {
-    //     statType = 'receiving'
-    //   }
-    // else {
-    //     statType = 'passing'
-    // }
-
-    // statObj = {
-    //   'rushing': {'loopCols':['rush_att', 'rush_yards', 'rush_td', 'rush_yards_per_att', 'rush_yards_per_game'],
-    //               'rankCols': ['rush_att_rank', 'rush_yards_rank', 'rush_td_rank', 'yards_per_att_rank', 'yards_per_game_rank'],
-    //               'avgCols': ['rush_att', 'rush_yards', 'rush_td', 'rush_longest'],
-    //               'teamStatObj': {'rush_att': 'Rush Att', 'rush_yards': 'Rush Yards', 'rush_td': 'Rush TD', 'yards_per_att': 'Yards Per Att', 'yards_per_game': 'Yards per Game'},
-    //               'avgColObj': {'rush_att': 'Rush Att', 'rush_yards': 'Rush Yds', 'rush_td': 'Rec TD', 'rush_longest': 'Longest Rec'},
-    //               'sumLogHeader': ['Game', 'Year', 'Week', 'Pos', 'Team', 'Opponent', 'Rush Att', 'Rush Yards', 'Rush TD','Longest Rush', 'Fumbles'],
-    //               'statDataAtt': ['game_id', 'year', 'week', 'pos', 'team_id', 'opp_id', 'rush_att', 'rush_yards', 'rush_td', 'rush_longest', 'fumbles']},
-    //   'passing': {'loopCols':['pass_att', 'pass_comp', 'pass_yards', 'pass_td', 'pass_yards_per_att', 'pass_yards_per_game'],
-    //               'rankCols': ['pass_att_rank', 'pass_comp_rank', 'pass_yards_rank', 'pass_td_rank', 'yards_per_att_rank', 'pass_yards_per_game_rank'],
-    //               'avgCols': ['pass_att', 'pass_comp', 'pass_yards', 'pass_td', 'pass_longest'],
-    //               'teamStatObj': {'pass_att': 'Pass Att', 'pass_comp': 'Pass Comp', 'pass_yards': 'Pass Yards', 'pass_td': 'Pass TD', 'pass_yards_per_att': 'Yards Per Att', 'pass_yards_per_game': 'Yards per Game'},
-    //               'avgColObj': {'pass_att': 'Pass Att', 'pass_comp': 'Completions', 'pass_yards': 'Pass Yds', 'pass_td': 'Pass TD', 'pass_longest': 'Longest Pass'},
-    //               'sumLogHeader': ['Game', 'Year', 'Week', 'Pos', 'Team', 'Opponent', 'Pass Att', 'Pass Comp', 'Pass Yds', 'Pass TD', 'Longest Pass'],
-    //               'statDataAtt': ['game_id', 'year', 'week', 'pos', 'team_id', 'opp_id', 'pass_att',  'pass_comp', 'pass_yards', 'pass_td', 'pass_longest']},
-    //   'receiving': {'loopCols':['pass_att', 'pass_comp', 'pass_yards', 'pass_td', 'pass_yards_per_att', 'pass_yards_per_game'],
-    //               'rankCols': ['pass_att_rank', 'pass_comp_rank', 'pass_yards_rank', 'pass_td_rank', 'yards_per_att_rank', 'pass_yards_per_game_rank'],
-    //               'avgCols': ['rec', 'targets', 'rec_yards', 'rec_td', 'rec_longest'],
-    //               'teamStatObj': {'pass_att': 'Targets', 'pass_comp': 'Rec', 'pass_yards': 'Rec Yards', 'pass_td': 'Rec TD', 'pass_yards_per_att': 'Yards Per Rec', 'pass_yards_per_game': 'Rec Yds per Game'},
-    //               'avgColObj': {'rec': 'Rec', 'targets': 'Tgts', 'rec_yards': 'Rec Yds', 'rec_td': 'Rec TD', 'rec_longest': 'Longest Rec'},
-    //               'sumLogHeader': ['Game', 'Year', 'Week', 'Pos', 'Team', 'Opponent', 'Rec', 'Tgt', 'Rec Yds', 'Rec TD', 'Longest Rec'],
-    //               'statDataAtt': ['game_id', 'year', 'week', 'pos', 'team_id', 'opp_id', 'rec', 'targets', 'rec_yards', 'rec_td', 'rec_longest']}
-    // }
-
-    //  //=========================================PLAYER SECTION===============================================// 
-    // // Capitalize location variable
-    // const firstLetter = location.charAt(0)
-    // const firstLetterCap = firstLetter.toUpperCase()
-    // const remainingLetters = location.slice(1)
-    // const capitalizedWord = firstLetterCap + remainingLetters
-
-    // let operatorFirstLetter = operator.charAt(0)
-    // const operatorCap = operatorFirstLetter.toUpperCase()
-    // const operatorRem = operator.slice(1)
-    // const operatorText = operatorCap + operatorRem
-
-    // let statFirstLetter = stat.charAt(0)
-    // const statCap = statFirstLetter.toUpperCase()
-    // const statRem = stat.slice(1)
-    // const statText = statCap + statRem
-
-    // // locate the elements of the summary section by ID
-    // let summaryTag = document.getElementById('summary')
-    // let firstRow = document.getElementById('first-row')
-    // let playerImageSection = document.getElementById('player-image')
-    // let playerInfoSection = document.getElementById('player-info')
-    // let betSummarySection = document.getElementById('bet-occurrence')
-    
-    // // Add player image
-    // let imageTag = document.createElement('img')
-
-    // // LOOP - populate the player info section
-    // const playerInfoArray = ['player_name', 'player_position', 'player_team_name']
-    // for (key in playerInfoArray) {
-    //   let val = playerInfoArray[key]
-    //   playerInfoElement = playerInfoData[val]
-
-    //   let pTag;
-    //   if (key == 0) {
-    //     pTag = document.getElementById('name')
-    //   }
-    //   else if (key == 1) {
-    //     pTag = document.getElementById('pos')
-    //   }
-    //   else {
-    //     pTag = document.getElementById('team')
-    //   }
-    //   pTag.append(playerInfoElement)
-    // }
-
-  //   // Find bet summary sections by id
-  //   let betOccurSum = document.getElementById('total-sum')
-  //   let betLocSum = document.getElementById('loc-sum')
-  //   let betMiscSum = document.getElementById('misc-sum')
-
-  //   // Update the bet summary section headers
-  //   const betSumSpans = document.querySelectorAll(".bet-summary-span")
-  //   betSumSpans[0].innerHTML = `<h3>${operatorText} ${amount} ${statObj[statType]['avgColObj'][stat]}</h3>`
-  //   betSumSpans[1].innerHTML = `<h3>${operatorText} ${amount} ${statObj[statType]['avgColObj'][stat]} (${capitalizedWord})</h3>`
-
-  //   // LOOP - Populate the bet summary by year and by location sections
-  //   periodArray = ['current', 'prior', 'third']
-  //   for (element of periodArray) {
-  //     // Initialize variables
-  //     const year = yearArray[element]
-  //     let totalHits = betOccurrenceData['player_total_hits'][year]
-  //     if (totalHits == null) {
-  //       totalHits = 0
-  //     }
-
-  //     // pupulate total section
-  //     const betSummaryText = `<div class="test"><span class="white-span"><strong>${year}:</strong></span> <p>${betOccurrenceData[element]}% (${totalHits} of ${betOccurrenceData['player_total_games'][year]})</p></div>`
-  //     let betSummaryElement = document.createElement('p')
-  //     betSummaryElement.innerHTML = betSummaryText
-  //     betOccurSum.appendChild(betSummaryElement)
-
-  //     let totalLocHits = betOccurrenceData[`player_hits_location`][yearArray[element]]
-  //     if (totalLocHits == null) {
-  //       totalLocHits = 0
-  //     }
-
-  //     let totalLoc = betOccurrenceData[`loc_${element}`]
-  //     if (totalLoc == null) {
-  //           totalLoc = '0%'
-  //       }
-
-  //     // populate loc section
-  //     const betSummaryLocText = `<div class="test"><span class="white-span"><strong>${year}:</strong></span> <p>${totalLoc}% (${totalLocHits} of ${betOccurrenceData['player_total_loc_games'][yearArray[element]]})</p></div>`
-  //     let betLocSummaryElement = document.createElement('p')
-  //     betLocSummaryElement.innerHTML = betSummaryLocText
-  //     betLocSum.appendChild(betLocSummaryElement)
-  //   }
-   
-  //   // LOOP - Populate the Bet-Summary-Misc div
-  //   miscSummaryArray = ['vs_opponent', 'current_avg_limit', 'qb_player_data']
-  //   for (const element of miscSummaryArray) {
-  //     let betMiscElement = document.createElement('p')
-  //     let miscElementText;
-  //     if (element == 'vs_opponent') {
-  //       miscElementText = `<div class="test"><span class="white-span"><strong>Vs Opponent:</strong></span> <p>${betOccurrenceData['vs_opponent']}% (${betOccurrenceData['vs_opponent_hits']} of ${betOccurrenceData['vs_opponent_games']})</p></div>`
-  //     }
-  //     else if (element == 'current_avg_limit') {
-  //       let limitStatAvgText;
-  //       const limitStatAvg = betOccurrenceData['current_avg_limit'].toFixed(2)
-  //       if (passArray.includes(stat)) {
-  //         miscElementText = `<div class="test"><span class="white-span"><strong>Avg Pass Att:</strong></span> <p>${limitStatAvg}</p></div>`
-  //       }
-  //       else if (rushArray.includes(stat)) {
-  //         miscElementText = `<div class="test"><span class="white-span"><strong>Avg Rush Att:</strong></span> <p>${limitStatAvg}</p></div>`
-  //       }
-  //       else {
-  //         miscElementText = `<div class="test"><span class="white-span"><strong>Avg Tgts:</strong></span> <p>${limitStatAvg}</p></div>`
-  //       }  
-  //     }
-  //     else {
-  //       if (playerInfoData['player_position'] == 'WR') {
-  //         miscElementText = `<div class="test"><span class="white-span"><strong>With QB:</strong></span> <p>${betOccurrenceData['qb_player_data']}% (${betOccurrenceData['start_qb_hits']} of ${betOccurrenceData['start_qb_games']})</p></div>`
-  //     }
-  //     else {
-  //       miscElementText = `<div class="test"><span class="white-span"><strong>TBD: </strong></span> <p>{TBD)</p></div>`
-  //     }
-  //   }
-  //   betMiscElement.innerHTML = miscElementText
-       
-  //   betMiscSum.appendChild(betMiscElement)
-  // }
-    
-  // //=========================================TEAM SECTION===============================================// 
-  //   playerStatContainer = document.getElementById('player-sum')
-  //   teamSumContainer = document.getElementById('team-sum')
-  //   oppSumContainer = document.getElementById('opp-sum')
-
-  //   // Update team / opponent names in span element
-  //   const spans = document.querySelectorAll('span')
-  //   if (recArray.includes(stat)) {
-  //       teamSpan = spans[16]
-  //       teamSpan.innerHTML = `<h3>${team} Summary</h3>`
-  //       oppSpan = spans[17]
-  //       oppSpan.innerHTML = `<h3>${nflTeamArray[oppId]} Summary</h3>`
-  //   }
-  //   else if (passArray.includes(stat)) {
-  //       teamSpan = spans[15]
-  //       teamSpan.innerHTML = `<h3>${team} Summary</h3>`
-  //       oppSpan = spans[16]
-  //       oppSpan.innerHTML = `<h3>${nflTeamArray[oppId]} Summary</h3>`
-  //   }
-    
-  //   const loopCols = statObj[statType]['loopCols']
-  //   const teamStatObj = statObj[statType]['teamStatObj']
-  //   // Populate team and opponent summary sections
-  //   for (element in loopCols) {
-  //     const statTotal = teamSummaryData[`team_${loopCols[element]}`]
-  //     const statText = teamStatObj[loopCols[element]]
-  //     const statRank = teamRankSummaryData[`${loopCols[element]}_rank`]
-
-  //     const teamStatElement = document.createElement('p')
-  //     teamStatElement.innerHTML = `<div class="test"><span class="white-span"><strong>${statText}:</strong></span> <p>${statTotal}  (<i>${statRank}th</i>)</p>`
-  //     teamSumContainer.append(teamStatElement)
-
-  //     const statTotalOpp = oppSummaryData[`team_${loopCols[element]}`]
-  //     const statTextOpp = teamStatObj[loopCols[element]]
-  //     const statRankOpp = oppRankSummaryData[`${loopCols[element]}_rank`]
-      
-  //     const oppStatElement = document.createElement('p')
-  //     oppStatElement.innerHTML = `<div class="test"><span class="white-span"><strong>${statTextOpp}:</strong></span> <p>${statTotalOpp}  (<i>${statRankOpp}th</i>)</p>`
-  //     oppSumContainer.append(oppStatElement)
-  //   }
-
-  //   // Populate player stat summary section
-  //   playerAvgArray = [playerAvgData['player_avg_stats'], playerAvgData['player_home_avg'], playerAvgData['player_away_avgs']]
-  //   for (lst in playerAvgArray) {
-  //     loopArray = playerAvgArray[lst]
-
-  //     // set textSeg variable
-  //     let textSeg;
-  //     if (lst == 0) {
-  //       textSeg = 'avg'
-  //     }
-  //     else if (lst == 1) {
-  //       textSeg = 'home'
-  //     }
-  //     else {
-  //       textSeg = 'away'
-  //     }
-
-  //     const avgCols = statObj[statType]['avgCols']
-  //     for (const col in avgCols) {
-  //       let playerPTag = document.createElement('p')
-  //       const avgColName = statObj[statType]['avgColObj']
-  //       const plyrElementText = `<div class="test"><span class="white-span"><strong>${avgColName[avgCols[col]]}:</strong></span> <p>${loopArray[`${textSeg}_${avgCols[col]}`]}</p></div>`
-  //       playerPTag.innerHTML = plyrElementText
-
-  //       if (lst == 0) {
-  //         sumSection = document.getElementById('sum-avg')
-  //         sumSection.appendChild(playerPTag)
-  //         }
-  //       else if (lst == 1) {
-  //         sumSection = document.getElementById('sum-home')
-  //         sumSection.append(playerPTag)
-  //         } 
-  //       else {
-  //         sumSection = document.getElementById('sum-away')
-  //         sumSection.append(playerPTag)
-  //       }
-  //     }
-  //   }
-
-  //   // Populate table headers and colgroup
-  //   logTable = document.getElementById('summary-logs')
-
-  //   colGroup = document.createElement('colgroup')
-  //   logTable.appendChild(colGroup)
-
-
-  //   for (let i = 0; i < 11; i++) {
-  //     column = document.createElement('col')
-  //     colGroup.appendChild(column)
-  //     }
-    
-  //   // Create and populate thead element
-  //   let theadSum = document.createElement('thead')
-  //   logTable.appendChild(theadSum)
-
-  //   let tHeadRow = document.createElement('tr')
-  //   theadSum.appendChild(tHeadRow)
+    // Get bet occurrence location information
+    const betOccurrenceResponseHomeAway = await fetch(
+      `http://129.80.84.210/api/nfl/player/pass_stats?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&split=home_away&location=${location}`
+    );
+    const betOccurrenceDataHomeAway = await betOccurrenceResponseHomeAway.json();
+    const currentYearOccurrenceHomeAway = `${betOccurrenceDataHomeAway[2026]['hit_percentage']}%`
   
-  //   for (let i = 0; i < 11; i++) {
-  //     th = document.createElement('th')
-  //     th.innerText = statObj[statType]['sumLogHeader'][i]
-  //     th.setAttribute("scope", "col")
-  //     th.setAttribute("data-stat", statObj[statType]['statDataAtt'][i])
-  //     tHeadRow.appendChild(th)
-  //     }
+     // Get bet occurrence stadium_type information
+    const betOccurrenceResponseStadium = await fetch(
+      `http://129.80.84.210/api/nfl/player/pass_stats?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&split=stadium&location=${team_id}`
+    );
+    const betOccurrenceDataStadium = await betOccurrenceResponseStadium.json();
+    const currentYearOccurrenceStadium = `${betOccurrenceDataStadium[2026]['hit_percentage']}%`
+
+
+    // Get team in games standings
+    const teamsStandingsResponse = await fetch(
+      `http://129.80.84.210/api/nfl/game/standings?team_id=${team_id}&opp_id=${opponentId}`
+    );
+    const standingsData = await teamsStandingsResponse.json();
+    const opponentRecord = standingsData[opponentId]
+
+
+
+    // located body tag and create div element and then two p elements and pupulate with name / pos / team
+    bodyTag = document.querySelector('body')
+    const playerInfoElements = document.querySelectorAll('#player-info p');
+    const betSummaryElements = document.querySelectorAll('#bet-info p');
+    const nextOppElements = document.querySelectorAll('#next-opponent p');
     
-  //   // Create table body element and populate table with rows and data
-  //   tableBody = document.createElement('tbody')
-  //   logTable.appendChild(tableBody)
-      
-  //   // LOOP - loop thorugh tahle data and populate rows
-  //   for  (let i = 1; i <= Object.keys(logSummaryData).length; i++) {
-  //     const loopObj = logSummaryData[i]
+    // Initialize the playerInfo element variables
+    const playerName = playerInfoElements[0];
+    const playerAge = playerInfoElements[1];
+    const playerPos = playerInfoElements[2];
+    const playerTeam = playerInfoElements[3];
+    const playerHeight = playerInfoElements[4];
+    const playerWeight = playerInfoElements[5];
 
-  //     const tableRow = document.createElement('tr')
-  //     const rowHeader = document.createElement('th')
+    // Initialize the betInfo element variables
+    const betInfo = betSummaryElements[0]; 
+    const betInfoOccur =  betSummaryElements[1]
 
-  //     rowHeader.innerText = loopObj['game_id']
-  //     tableRow.append(rowHeader)
+    // Initialize the nextTeam element variables
+    const nextTeam = nextOppElements[0];
+    const nextTeamRecord = nextOppElements[1];  
 
 
-  //     for (let i = 1; i < Object.keys(loopObj).length - 2; i++) {
-  //       let statVal = loopObj[statObj[statType]['statDataAtt'][i]]
-
-  //       if ((i == 4) || (i == 5)) {
-  //         statVal = nflTeamArray[statVal]
-  //       }
-
-  //       const rowData = document.createElement('td')
-  //       rowData.setAttribute("data-stat", statObj[statType]['statDataAtt'][i])
-
-  //       rowData.classList.add('center')
-  //       rowData.innerText = statVal
-  //       tableRow.append(rowData)
-  //     }
-  //     tableBody.appendChild(tableRow)
-  //   }
-
-  //   // Update Next Game Section
-  //   let awayTeam;
-  //   let homeTeam;
-  //   let awayTeamSect = document.getElementById('away-team')
-  //   let homeTeamSect = document.getElementById('home-team')
-  //   let awayRecord = document.createElement('p')
-  //   let homeRecord = document.createElement('p')
-
-  //   if (location == 'away') {
-  //     homeTeam = nflTeamArray[oppId]
-  //     awayTeam = nflTeamArray[team_id]
-
-  //     homeRecord.innerHTML = `${oppRecordData['wins']}-${oppRecordData['losses']}-${oppRecordData['ties']} (Win %: ${oppRecordData['win_loss_percentage']})`
-  //     awayRecord.innerHTML = `${teamRecordData['wins']}-${teamRecordData['losses']}-${teamRecordData['ties']} (Win %: ${teamRecordData['win_loss_percentage']})`
-  //   }
-  //   else {
-  //     homeTeam = nflTeamArray[team_id]
-  //     awayTeam = nflTeamArray[oppId]
-
-  //     homeRecord.innerHTML = `${teamRecordData['wins']}-${teamRecordData['losses']}-${teamRecordData['ties']} (Win %: ${teamRecordData['win_loss_percentage']})`
-  //     awayRecord.innerHTML = `${oppRecordData['wins']}-${oppRecordData['losses']}-${oppRecordData['ties']} (Win %: ${oppRecordData['win_loss_percentage']})`
-  //   }
-  //   const awayHeader = document.createElement('span')
-  //   awayHeader.innerHTML = (`<strong>${awayTeam}</strong>`) 
-  //   awayTeamSect.appendChild(awayHeader)
-
-  //   awayTeamSect.appendChild(awayRecord)
-  //   homeTeamSect.appendChild(homeRecord)
-
-    // Add away teams record
-   
-
-  //   const homeHeader = document.createElement('span')
-  //   homeHeader.innerHTML = (`<strong>${homeTeam}</strong>`) 
-  //   awayTeamSect.appendChild(homeHeader)
-  // }
-
-summarySection(nflIdArray[team])
  
+    // add HTML to p tags
+    playerName.append(`${playerInfoData['player_name']}`)
+    playerAge.append(`${playerInfoData['age']}`)
+    playerPos.append(`${playerInfoData['position']}`)
+    playerTeam.append(`${playerInfoData['team_id']}`)
+    playerHeight.append(`${playerInfoData['height']}`)
+    playerWeight.append(`${playerInfoData['weight']}`)
 
+    betInfo.append(`${operatorDict[operator]} ${value} ${statDict[stat]}`)
+    betInfoOccur.append(currentYearOccurrence)
+
+    nextTeam.append(opponentName)
+    nextTeamRecord.append(` ${opponentRecord['wins']}-${opponentRecord['losses']}-${opponentRecord['ties']} (${Math.round(opponentRecord['win_loss_percentage'] * 100)}%)`)
+    // nextTeamRecord.append(`${nextGameData['weight']}`)
+
+    // Update the Player Section of the page
+    const currentBetData = document.querySelectorAll('#player-occurrence-curr p');
+
+    const currentOccurrence = currentBetData[0];
+    const locationOccurrence = currentBetData[1];
+    const stadiumOccurrence = currentBetData[2];
+
+    currentOccurrence.append(`${betOccurrenceData[2026]['hit_count']} of ${betOccurrenceData[2026]['total_games']} (${currentYearOccurrence}%)`)
+    locationOccurrence.append(`${betOccurrenceDataHomeAway[2026]['hit_count']} of ${betOccurrenceDataHomeAway[2026]['total_games']} (${currentYearOccurrenceHomeAway}%)`)
+    stadiumOccurrence.append(`${betOccurrenceDataStadium[2026]['hit_count']} of ${betOccurrenceDataStadium[2026]['total_games']} (${currentYearOccurrenceStadium}%)`)
+
+
+    console.log(currentBetData)
+
+    // playerAge.innerHTML = `<strong>Age:</strong> ${playerInfoData['age']}`
+    // playerPos.innerHTML = `<strong>Pos:</strong> ${playerInfoData['position']}`
+    // playerTeam.innerHTML = `<strong>Team:</strong> ${playerInfoData['team_id']}`
+    // playerHeight.innerHTML = `<strong>Ht:</strong> ${playerInfoData['height']}`
+    // playerWeight.innerHTML = `<strong>Wt:</strong>: ${playerInfoData['weight']}`
+
+    // Add p elements to player-info fieldset
+    // playerInfoElement.appendChild(playerName)
+    // playerInfoElement.appendChild(playerPos)
+    // playerInfoElement.appendChild(playerTeam)
+    // playerInfoElement.appendChild(playerAge)
+    // playerInfoElement.appendChild(playerHeight)
+    // playerInfoElement.appendChild(playerWeight)
+
+    
+    // Create span tags for opponent fieldset
+    // let opponentName = document.createElement("span");
+    // let opponentRec = document.createElement("span");
+
+    // // add HTML to span tags
+    // opponentName.innerHTML = `<strong>TEAM NAME</strong> ${playerInfoData['player_name']}`
+    // opponentRec.innerHTML = `<strong>RECORD:</strong> ${playerInfoData['age']}`
+
+    // // Add span elements to next-opponent fieldset
+    // fieldsetOpponent.appendChild(opponentName)
+    // fieldsetOpponent.appendChild(opponentRec)
+
+
+
+
+    // let playerNameTag = document.createElement("p");
+    // playerNameTag.classList.add("info-class")
+    // playerNameTag.innerHTML = `Name: ${playerInfoData['player_name']}`
+    // divTag.appendChild(playerNameTag)
+
+    // let playerPosTag = document.createElement("p");
+    // playerNameTag.classList.add("info-class")
+    // playerPosTag.innerHTML = `Pos: ${playerInfoData['player_position']}`
+    // divTag.appendChild(playerPosTag)
+
+    // let playerTeamTag = document.createElement("p");
+    // playerTeamTag.classList.add("info-class")
+    // playerTeamTag.innerHTML = `Team: ${playerInfoData['player_team_name']}`
+    // divTag.appendChild(playerTeamTag)
+
+
+
+
+    console.log(playerInfoData)
+    return data
+  }
+
+  playerResults(nflIdArray[team])
 </script>
 
