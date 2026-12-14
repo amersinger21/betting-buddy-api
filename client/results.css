@@ -4,12 +4,48 @@
   padding: 0;
 }
 
+body {
+    display: grid;
+    gap: 50px;
+}
 /* .container {
     border-width: 1px;
     gap: 10px;
     border-style: solid;
     border-color: pink;
 } */
+header {
+    width: fit-content;
+    display: flex;
+    gap: 10px;
+}
+
+.navbar {
+    display: block;
+    width: fit-content;
+    border: 2px solid black; 
+    padding: 5px 5px 0px 5px;
+}
+/* .navbar a {
+    border: 2px solid black; 
+    padding: 5px 5px 0px 5px;
+} */
+
+#sections {
+    display: flex;
+    justify-content: center; /* puts items in the center */
+    gap: 10%;
+}
+
+.page-section {
+    border: 2px, solid, black;
+    padding: 10px 30px 10px 30px;
+    /* border-style: solid;
+    border-color: black; */
+    /* gap: 10%; */
+}
+
+
 
 #first-row {
     display: flex;
@@ -32,12 +68,15 @@ fieldset {
     display: grid;
 }
 
-#bet-info {
+
+#next-opponent, #bet-info{
     display: grid;
     place-items: center;
+    align-content: center; /* Pulls the rows together in the vertical middle */
+    justify-items: center; /* Optional: centers items horizontally */
 }
 
 #bet-info p {
     margin: 0; /* Removes default browser margins for exact centering */
     text-align: center; /* Centers multi-line text inside the p tag */
-}
+} 

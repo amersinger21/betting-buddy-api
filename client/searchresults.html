@@ -7,7 +7,18 @@
     <link rel="stylesheet" href="./results.css" />
   </head>
   <body>
-    <h1>Betting Buddy Results Page</h1>
+    <header>
+      <h1>Betting Buddy Results Page</h1>
+      <nav class="navbar">
+        <!-- <a href="#home" class="logo">MySite</a> -->
+        <a href="#home" class="active">Home</a>
+        <a href="#football">Football</a>
+        <a href="#basketball">Basketball</a>
+        <a href="#hockey">Hockey</a>
+        <a href="#baseball">Baseball</a>
+        <a href="#soccter">Soccer</a>
+      </nav>
+    </header>
     <!-- <div id="summary"> -->
     <div id="first-row">
       <fieldset class="container" id="player-info">
@@ -22,27 +33,54 @@
       <fieldset class="container" id="bet-info"> 
         <legend><h2>Player Bet</h2></legend>
         <p></p>
+        <p>2026 Hit Percentage: </p>
       </fieldset>
       <fieldset class="container" id="next-opponent">
         <legend><h2>Next Opponent</h2></legend>
         <p><strong> Name: </strong></p>
         <p><strong>Record</strong></p>
       </fieldset>
+    </div>
+
+    <div id="sections">
+      <div class="page-section">
+        <a href="#player-section">Player</a>
+      </div>
+      <div class="page-section">
+        <a href="#team">Team</a>
+      </div>
+      <div class="page-section">
+        <a href="#opponent">Opponent</a>
+      </div>
+      <div class="page-section">
+        <a href="#league">League</a>
+      </div>
+    </div>
+
+    <div id='player-section'>
+      <h2>Player Name</h2>
+      <div id="player-occurrence-curr">
+        <fieldset class="player-stats" id="player-occurrence-curr">
+          <legend><h2>2026</h2></legend>
+          <p><strong>Bet Occurrence: </strong></p>
+          <p><strong>Bet Occurrence at H/A </strong></p>
+          <p><strong>Bet Occurrence Outdoor/Indoor </strong></p>
+          <p><strong>Bet Occurrence vs Opponent: </strong></p> 
+        </fieldset>
+        <div class="player-logs"></div>
+      </div>
+
+      <div id="player-occurrence-past">
+        <div class="player-stats"></div>
+        <div class="player-logs"></div>
+      </div>
+      <div id="player-occurrence-third">
+        <div class="player-stats"></div>
+        <div class="player-logs"></div>
+      </div>
       
-      <!-- <div id="player-info" class="first-level">
-        <p id="name"><strong>Name: </strong></p>
-        <p id="pos"><strong>Pos: </strong></p>
-        <p id="team"><strong>Team: </strong></p>
-      </div> -->
-      <!-- <div id="bet-summary-occur" class="first-level"-->
-        <!-- <div id="total-sum" class="bet-summary"><span class="bet-summary-span"><h3>Bet Summary</h3></span></div> -->
-      <!-- <div id="demographics">
-        <p>Name: </p>
-        <p>Age: </p>
-        <p>Team: </p>
-      </div> -->
-        <!-- <div id="loc-sum" class="bet-summary"><span class="bet-summary-span"><h3>Location Summary</h3></span></div>
-        <div id="misc-sum" class="bet-summary"><span class="bet-summary-span"><h3>Misc Summary</h3></span></div> -->
+    </div>
+
     <!-- </div> -->
       <!-- </div> -->
       <!-- <div id="second-row">
@@ -114,7 +152,7 @@
   const stat = params.get("stat");
   const team = params.get('team')
   const operator = params.get("operator");
-  const amount = params.get("amount");
+  const value = params.get("amount");
   const limitStat = statLimitDict[stat]
   let data;
 
@@ -122,7 +160,7 @@
   console.log(stat)
   console.log(team)
   console.log(operator)
-  console.log(amount)
+  console.log(value)
 
   // What is this referencing? Are they just not built yet?
   const statName = document.querySelector("#statName");
@@ -160,32 +198,7 @@
     );
     const nextGameData = await nextOpponentResponse.json();
 
-    // located body tag and create div element and then two p elements and pupulate with name / pos / team
-    bodyTag = document.querySelector('body')
-    // const playerInfoElement = document.querySelector('#player-info');
-    const playerInfoElements = document.querySelectorAll('#player-info p');
-    const betSummaryElements = document.querySelectorAll('#bet-info p');
-    const nextOppElements = document.querySelectorAll('#next-opponent p');
-    
-    // let divTag = document.createElement("div");
-    // bodyTag.appendChild(divTag)
-    // divTag.id = 'first-row' // add id to div tag
-    const playerName = playerInfoElements[0];
-    const playerAge = playerInfoElements[1];
-    const playerPos = playerInfoElements[2];
-    const playerTeam = playerInfoElements[3];
-    const playerHeight = playerInfoElements[4];
-    const playerWeight = playerInfoElements[5];
-
-
-    const betInfo = betSummaryElements[0];  
-
-    const nextTeam = nextOppElements[0];
-    const nextTeamRecord = nextOppElements[1];  
-
-    
-
-    // Check whether player is home or away and get opponent
+    // Check whether player is home or away and get opponent ID
     let homeTeam = nextGameData['home_id']
     let awayTeam = nextGameData['away_id']
     let opponentId = 0
@@ -196,6 +209,45 @@
     }
     const opponentName = nflTeamArray[opponentId]
 
+    // Get bet occurrence information
+    const betOccurrenceResponse = await fetch(
+      `http://129.80.84.210/api/nfl/player/pass_stats?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&split=bing`
+    );
+    const betOccurrenceData = await betOccurrenceResponse.json();
+    const currentYearOccurrence = `${betOccurrenceData[2026]['hit_percentage']}%`
+  
+    // Get team in games standings
+    const teamsStandingsResponse = await fetch(
+      `http://129.80.84.210/api/nfl/game/standings?team_id=${team_id}&opp_id=${opponentId}`
+    );
+    const standingsData = await teamsStandingsResponse.json();
+    const opponentRecord = standingsData[opponentId]
+
+
+
+    // located body tag and create div element and then two p elements and pupulate with name / pos / team
+    bodyTag = document.querySelector('body')
+    const playerInfoElements = document.querySelectorAll('#player-info p');
+    const betSummaryElements = document.querySelectorAll('#bet-info p');
+    const nextOppElements = document.querySelectorAll('#next-opponent p');
+    
+    // Initialize the playerInfo element variables
+    const playerName = playerInfoElements[0];
+    const playerAge = playerInfoElements[1];
+    const playerPos = playerInfoElements[2];
+    const playerTeam = playerInfoElements[3];
+    const playerHeight = playerInfoElements[4];
+    const playerWeight = playerInfoElements[5];
+
+    // Initialize the betInfo element variables
+    const betInfo = betSummaryElements[0]; 
+    const betInfoOccur =  betSummaryElements[1]
+
+    // Initialize the nextTeam element variables
+    const nextTeam = nextOppElements[0];
+    const nextTeamRecord = nextOppElements[1];  
+
+
  
     // add HTML to p tags
     playerName.append(`${playerInfoData['player_name']}`)
@@ -205,10 +257,20 @@
     playerHeight.append(`${playerInfoData['height']}`)
     playerWeight.append(`${playerInfoData['weight']}`)
 
-    betInfo.append(`${operatorDict[operator]} ${amount} ${statDict[stat]}`)
+    betInfo.append(`${operatorDict[operator]} ${value} ${statDict[stat]}`)
+    betInfoOccur.append(currentYearOccurrence)
 
     nextTeam.append(opponentName)
+    nextTeamRecord.append(` ${opponentRecord['wins']}-${opponentRecord['losses']}-${opponentRecord['ties']} (${Math.round(opponentRecord['win_loss_percentage'] * 100)}%)`)
     // nextTeamRecord.append(`${nextGameData['weight']}`)
+
+    // Update the Player Section of the page
+    const currentBetData = document.querySelectorAll('#player-occurrence-curr p');
+
+    const currentOccurrence = currentBetData[0];
+    currentOccurrence.append(`${betOccurrenceData[2026]['hit_count']} of ${betOccurrenceData[2026]['total_games']} (${currentYearOccurrence}%)`)
+
+    console.log(currentBetData)
 
     // playerAge.innerHTML = `<strong>Age:</strong> ${playerInfoData['age']}`
     // playerPos.innerHTML = `<strong>Pos:</strong> ${playerInfoData['position']}`
