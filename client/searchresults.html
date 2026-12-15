@@ -70,7 +70,27 @@
           </fieldset>
         </div>
         <div class="player-logs">
-          <p>BING</p>
+          <table id="current_logs">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Team</th>
+                <th>Year</th>
+                <th>Week</th>
+                <th>Home Team</th>
+                <th>Home Score</th>
+                <th>Away Team</th>
+                <th>Away Score</th>
+                <th>Pass Att</th>
+                <th>Pass Comp</th>
+                <th>Stat/th>
+                <th>Stadium Type</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
         </div>
       </div>
       <div class="player-stats-container">
@@ -186,25 +206,7 @@
   const statName = document.querySelector("#statName");
   const statResult = document.querySelector("#statResult");
 
-  // console.log(statName)
-  // console.log(statResult)
-
-  // console.log(nfl_teams[team])
-  // let startQB = {};
   async function playerResults(team_id) {
-    // const response = await fetch(
-    //   `http://129.80.84.210/api/nfl/team/starting_qb?team_id=${team_id}`
-    // );
-
-    // const json = await response.json();
-
-    // data = json;
-    // startQB = data['starting_qb']
-    // divTest = document.getElementById('test');
-
-    // let pTag = document.createElement("p");
-    // divTest.appendChild(pTag);
-    // divTest.innerText = `Starting QB: ${startQB}`;
 
     // Get player information
     const playerInfoResponse = await fetch(
@@ -273,6 +275,12 @@
     );
     const standingsData = await teamsStandingsResponse.json();
     const opponentRecord = standingsData[opponentId]
+
+    // Get game logs
+    const playerGameLogResponse = await fetch(
+      `http://129.80.84.210/api/nfl/player/passing/game_logs?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}`
+    );
+    const playerGameLogData = await playerGameLogResponse.json();
 
 
 
@@ -344,7 +352,6 @@
 
     // Update the Player Section of the page
     const thirdBetData = document.querySelectorAll('#third-occurrence p');
-    console.log(pastBetData)
 
     const thirdOccurrence = thirdBetData[0];
     const thirdLocationOccurrence = thirdBetData[1];
@@ -354,13 +361,10 @@
     thirdLocationOccurrence.append(`${betOccurrenceDataHomeAway[2024]['hit_count']} of ${betOccurrenceDataHomeAway[2024]['total_games']} (${thirdYearOccurrenceHomeAway})`)
     thirdStadiumOccurrence.append(`${betOccurrenceDataStadium[2024]['hit_count']} of ${betOccurrenceDataStadium[2024]['total_games']} (${thirdYearOccurrenceStadium})`)
 
-    // Add p elements to player-info fieldset
-    // playerInfoElement.appendChild(playerName)
-    // playerInfoElement.appendChild(playerPos)
-    // playerInfoElement.appendChild(playerTeam)
-    // playerInfoElement.appendChild(playerAge)
-    // playerInfoElement.appendChild(playerHeight)
-    // playerInfoElement.appendChild(playerWeight)
+    // Populate table section
+    const currentPlayerLogs = document.querySelector('#current_logs tbody');
+    console.log(currentPlayerLogs)
+
 
     
     // Create span tags for opponent fieldset

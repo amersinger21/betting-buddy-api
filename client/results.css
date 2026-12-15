@@ -105,3 +105,8 @@ fieldset {
     margin: 0; /* Removes default browser margins for exact centering */
     text-align: center; /* Centers multi-line text inside the p tag */
 } 
+
+
+th {
+    border: 1px, solid, black;
+}
