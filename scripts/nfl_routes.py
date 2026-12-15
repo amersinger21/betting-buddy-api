@@ -476,6 +476,7 @@ def player_game_logs():
     operator = request.args.get('operator', None)
     opp_id = int(request.args.get('opp_id', None))
     split = request.args.get('split', None)
+    year = request.args.get('year', None)
 
     symb = '>='
     if operator == 'under':
@@ -488,16 +489,16 @@ def player_game_logs():
     if split == 'none':
         where_clause = f"""WHERE nfl_player_passing.player_id = {player_id} 
                             AND nfl_player_passing.{column_name} {symb} {value}
-                            AND nfl_games.year >= {nfl_third_year}"""
+                            AND nfl_games.year = {year}"""
     elif split == 'home':
         where_clause = f"""WHERE nfl_player_passing.player_id = {player_id} 
                                     AND nfl_player_passing.{column_name} {symb} {value}
-                                    AND nfl_games.year >= {nfl_third_year}
+                                    AND nfl_games.year = {year}
                                     AND team.id = nfl_games.home_id"""
     elif split == 'away':
         where_clause = f"""WHERE nfl_player_passing.player_id = {player_id} 
                                      AND nfl_player_passing.{column_name} {symb} {value}
-                                     AND nfl_games.year >= {nfl_third_year}
+                                     AND nfl_games.year = {year}
                                      AND team.id = nfl_games.away_id"""
     elif split == 'opponent':
         where_clause = f"""WHERE nfl_player_passing.player_id = {player_id}                                         
@@ -505,7 +506,7 @@ def player_game_logs():
                             OR (team.id = nfl_games.away_id AND nfl_games.home_id = {opp_id}))"""
     else:
         where_clause = f"""WHERE (nfl_player_passing.player_id = {player_id})
-                            AND nfl_games.year >= 2022"""
+                            AND nfl_games.year = {year}"""
 
     player_query = f'''SELECT CONCAT(player.first_name, ' ', player.last_name) AS player_name, 
                         team.name,
