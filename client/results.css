@@ -68,6 +68,31 @@ fieldset {
     display: grid;
 }
 
+.player-stats-container{
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#current-occurrence, #past-occurrence, #third-occurrence {
+    padding-top: 5px;
+}
+
+#player-section {
+    display: grid;
+    /* flex-direction: column; */
+    gap: 30px;
+}
+
+.player-stats {
+    display: flex;
+    flex-direction: column;
+}
+
+.player-logs {
+    border: 2px solid black; 
+    flex-grow: 2;
+}
 
 #next-opponent, #bet-info{
     display: grid;

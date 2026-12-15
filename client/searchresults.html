@@ -57,28 +57,48 @@
       </div>
     </div>
 
+    <h2>Player Name</h2>
     <div id='player-section'>
-      <h2>Player Name</h2>
-      <div id="player-occurrence-curr">
-        <fieldset class="player-stats" id="player-occurrence-curr">
-          <legend><h2>2026</h2></legend>
-          <p><strong>Bet Occurrence: </strong></p>
-          <p><strong>Bet Occurrence at H/A </strong></p>
-          <p><strong>Bet Occurrence Outdoor/Indoor </strong></p>
-          <p><strong>Bet Occurrence vs Opponent: </strong></p> 
-        </fieldset>
-        <div class="player-logs"></div>
+      <div class="player-stats-container">
+        <div class="player-stats">
+          <fieldset id="current-occurrence">
+            <legend><h2>2026</h2></legend>
+            <p><strong>Bet Occurrence: </strong></p>
+            <p><strong>Bet Occurrence at H/A </strong></p>
+            <p><strong>Bet Occurrence Outdoor/Indoor </strong></p>
+            <p><strong>Bet Occurrence vs Opponent: </strong></p> 
+          </fieldset>
+        </div>
+        <div class="player-logs">
+          <p>BING</p>
+        </div>
       </div>
-
-      <div id="player-occurrence-past">
-        <div class="player-stats"></div>
-        <div class="player-logs"></div>
+      <div class="player-stats-container">
+        <div class="player-stats">
+          <fieldset id="past-occurrence">
+            <legend><h2>2025</h2></legend>
+            <p><strong>Bet Occurrence: </strong></p>
+            <p><strong>Bet Occurrence at H/A </strong></p>
+            <p><strong>Bet Occurrence Outdoor/Indoor </strong></p>
+          </fieldset>
+        </div>
+        <div class="player-logs">
+          <p>BING</p>
+        </div>
       </div>
-      <div id="player-occurrence-third">
-        <div class="player-stats"></div>
-        <div class="player-logs"></div>
+      <div class="player-stats-container">
+        <div class="player-stats">
+          <fieldset id="third-occurrence">
+            <legend><h2>2024</h2></legend>
+            <p><strong>Bet Occurrence: </strong></p>
+            <p><strong>Bet Occurrence at H/A </strong></p>
+            <p><strong>Bet Occurrence Outdoor/Indoor </strong></p>
+          </fieldset>
+        </div>
+        <div class="player-logs">
+          <p>BING</p>
+        </div>
       </div>
-      
     </div>
 
     <!-- </div> -->
@@ -218,6 +238,8 @@
     );
     const betOccurrenceData = await betOccurrenceResponse.json();
     const currentYearOccurrence = `${betOccurrenceData[2026]['hit_percentage']}%`
+    const pastYearOccurrence = `${betOccurrenceData[2025]['hit_percentage']}%`
+    const thirdYearOccurrence = `${betOccurrenceData[2024]['hit_percentage']}%`
 
     // Get bet occurrence location information
     const betOccurrenceResponseHomeAway = await fetch(
@@ -225,6 +247,8 @@
     );
     const betOccurrenceDataHomeAway = await betOccurrenceResponseHomeAway.json();
     const currentYearOccurrenceHomeAway = `${betOccurrenceDataHomeAway[2026]['hit_percentage']}%`
+    const pastYearOccurrenceHomeAway = `${betOccurrenceDataHomeAway[2025]['hit_percentage']}%`
+    const thirdYearOccurrenceHomeAway = `${betOccurrenceDataHomeAway[2024]['hit_percentage']}%`
 
     // Get bet occurrence stadium_type information
     const betOccurrenceResponseStadium = await fetch(
@@ -232,6 +256,8 @@
     );
     const betOccurrenceDataStadium = await betOccurrenceResponseStadium.json();
     const currentYearOccurrenceStadium = `${betOccurrenceDataStadium[2026]['hit_percentage']}%`
+    const pastYearOccurrenceStadium = `${betOccurrenceDataStadium[2025]['hit_percentage']}%`
+    const thirdYearOccurrenceStadium = `${betOccurrenceDataStadium[2024]['hit_percentage']}%`
   
     // Get bet occurrence vs opponent information
     const betOccurrenceResponseOpp = await fetch(
@@ -240,8 +266,6 @@
     const betOccurrenceDataOpp= await betOccurrenceResponseOpp.json();
     const hitsVsOpp = betOccurrenceDataOpp[2026]['hit_count'] + betOccurrenceDataOpp[2025]['hit_count'] + betOccurrenceDataOpp[2024]['hit_count'] + betOccurrenceDataOpp[2023]['hit_count'] + betOccurrenceDataOpp[2022]['hit_count']
     const gamesVsOpp =  betOccurrenceDataOpp[2026]['total_games'] + betOccurrenceDataOpp[2025]['total_games'] + betOccurrenceDataOpp[2024]['total_games'] + betOccurrenceDataOpp[2023]['total_games'] + betOccurrenceDataOpp[2022]['total_games']
-    console.log(betOccurrenceDataOpp[2025]['hit_count'])
-    console.log(gamesVsOpp)
 
     // Get team in games standings
     const teamsStandingsResponse = await fetch(
@@ -292,23 +316,43 @@
     // nextTeamRecord.append(`${nextGameData['weight']}`)
 
     // Update the Player Section of the page
-    const currentBetData = document.querySelectorAll('#player-occurrence-curr p');
-
-    const currentOccurrence = currentBetData[0];
-    const locationOccurrence = currentBetData[1];
-    const stadiumOccurrence = currentBetData[2];
-
-    currentOccurrence.append(`${betOccurrenceData[2026]['hit_count']} of ${betOccurrenceData[2026]['total_games']} (${currentYearOccurrence}%)`)
-    locationOccurrence.append(`${betOccurrenceDataHomeAway[2026]['hit_count']} of ${betOccurrenceDataHomeAway[2026]['total_games']} (${currentYearOccurrenceHomeAway}%)`)
-    stadiumOccurrence.append(`${betOccurrenceDataStadium[2026]['hit_count']} of ${betOccurrenceDataStadium[2026]['total_games']} (${currentYearOccurrenceStadium}%)`)
-
+    const currentBetData = document.querySelectorAll('#current-occurrence p');
     console.log(currentBetData)
 
-    // playerAge.innerHTML = `<strong>Age:</strong> ${playerInfoData['age']}`
-    // playerPos.innerHTML = `<strong>Pos:</strong> ${playerInfoData['position']}`
-    // playerTeam.innerHTML = `<strong>Team:</strong> ${playerInfoData['team_id']}`
-    // playerHeight.innerHTML = `<strong>Ht:</strong> ${playerInfoData['height']}`
-    // playerWeight.innerHTML = `<strong>Wt:</strong>: ${playerInfoData['weight']}`
+    const currentOccurrence = currentBetData[0];
+    const currentLocationOccurrence = currentBetData[1];
+    const currentStadiumOccurrence = currentBetData[2];
+    const currentOpponentOccurrence = currentBetData[3];
+
+    currentOccurrence.append(`${betOccurrenceData[2026]['hit_count']} of ${betOccurrenceData[2026]['total_games']} (${currentYearOccurrence})`)
+    currentLocationOccurrence.append(`${betOccurrenceDataHomeAway[2026]['hit_count']} of ${betOccurrenceDataHomeAway[2026]['total_games']} (${currentYearOccurrenceHomeAway})`)
+    currentStadiumOccurrence.append(`${betOccurrenceDataStadium[2026]['hit_count']} of ${betOccurrenceDataStadium[2026]['total_games']} (${currentYearOccurrenceStadium})`)
+    currentOpponentOccurrence.append(`${hitsVsOpp} of ${gamesVsOpp} (${(hitsVsOpp / gamesVsOpp) * 100}%)`)
+
+
+    // Update the Player Section of the page
+    const pastBetData = document.querySelectorAll('#past-occurrence p');
+    console.log(pastBetData)
+
+    const pastOccurrence = pastBetData[0];
+    const pastLocationOccurrence = pastBetData[1];
+    const pastStadiumOccurrence = pastBetData[2];
+
+    pastOccurrence.append(`${betOccurrenceData[2025]['hit_count']} of ${betOccurrenceData[2025]['total_games']} (${currentYearOccurrence})`)
+    pastLocationOccurrence.append(`${betOccurrenceDataHomeAway[2025]['hit_count']} of ${betOccurrenceDataHomeAway[2025]['total_games']} (${pastYearOccurrenceHomeAway})`)
+    pastStadiumOccurrence.append(`${betOccurrenceDataStadium[2025]['hit_count']} of ${betOccurrenceDataStadium[2025]['total_games']} (${pastYearOccurrenceStadium})`)
+
+    // Update the Player Section of the page
+    const thirdBetData = document.querySelectorAll('#third-occurrence p');
+    console.log(pastBetData)
+
+    const thirdOccurrence = thirdBetData[0];
+    const thirdLocationOccurrence = thirdBetData[1];
+    const thirdStadiumOccurrence = thirdBetData[2];
+
+    thirdOccurrence.append(`${betOccurrenceData[2024]['hit_count']} of ${betOccurrenceData[2024]['total_games']} (${thirdYearOccurrence})`)
+    thirdLocationOccurrence.append(`${betOccurrenceDataHomeAway[2024]['hit_count']} of ${betOccurrenceDataHomeAway[2024]['total_games']} (${thirdYearOccurrenceHomeAway})`)
+    thirdStadiumOccurrence.append(`${betOccurrenceDataStadium[2024]['hit_count']} of ${betOccurrenceDataStadium[2024]['total_games']} (${thirdYearOccurrenceStadium})`)
 
     // Add p elements to player-info fieldset
     // playerInfoElement.appendChild(playerName)
