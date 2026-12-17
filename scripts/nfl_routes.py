@@ -263,7 +263,7 @@ def nfl_pass_stat_occurrence_my():
                           'percent': {'Sep':0.0, 'Oct': 0.0, 'Nov': 0.0, 'Dec': 0.0, 'Jan': 0.0},
                           'games': {'Sep':0, 'Oct': 0, 'Nov': 0, 'Dec': 0, 'Jan': 0}}}
 
-    df_columns = ['game_year', 'game_month', 'player_name', 'percentage', 'hit_count', 'ga  me_count']
+    df_columns = ['game_year', 'game_month', 'player_name', 'percentage', 'hit_count', 'game_count']
 
     # GET ALL GAME LOGS - Create a query, cursor and result list. Loop through list and merge to create 'df_all_games'
     connection = create_connection()
