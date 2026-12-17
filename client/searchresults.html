@@ -73,19 +73,19 @@
           <table id="current_logs">
             <thead>
               <tr>
-                <th>Name</th>
-                <th>Position</th>
-                <th>Team</th>
-                <th>Year</th>
-                <th>Week</th>
-                <th>Home Team</th>
-                <th>Home Score</th>
-                <th>Away Team</th>
-                <th>Away Score</th>
-                <th>Pass Att</th>
-                <th>Pass Comp</th>
-                <th>Stat/th>
-                <th>Stadium Type</th>
+                <th scope="col">Name</th>
+                <th scope="col">Position</th>
+                <th scope="col">Team</th>
+                <th scope="col">Year</th>
+                <th scope="col">Week</th>
+                <th scope="col">Home Team</th>
+                <th scope="col">Home Score</th>
+                <th scope="col">Away Team</th>
+                <th scope="col">Away Score</th>
+                <th scope="col">Pass Att</th>
+                <th scope="col">Pass Comp</th>
+                <th scope="col">Stat</th>
+                <th scope="col">Stadium Type</th>
               </tr>
             </thead>
             <tbody>
@@ -103,7 +103,30 @@
           </fieldset>
         </div>
         <div class="player-logs">
-          <p>BING</p>
+          <table id="past_logs">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Position</th>
+                <th scope="col">Team</th>
+                <th scope="col">Year</th>
+                <th scope="col">Week</th>
+                <th scope="col">Home Team</th>
+                <th scope="col">Home Score</th>
+                <th scope="col">Away Team</th>
+                <th scope="col">Away Score</th>
+                <th scope="col">Pass Att</th>
+                <th scope="col">Pass Comp</th>
+                <th scope="col">Stat</th>
+                <th scope="col">Stadium Type</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+            <tbody>
+            </tbody>
+          </table>
         </div>
       </div>
       <div class="player-stats-container">
@@ -116,7 +139,27 @@
           </fieldset>
         </div>
         <div class="player-logs">
-          <p>BING</p>
+          <table id="third_logs">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Position</th>
+                <th scope="col">Team</th>
+                <th scope="col">Year</th>
+                <th scope="col">Week</th>
+                <th scope="col">Home Team</th>
+                <th scope="col">Home Score</th>
+                <th scope="col">Away Team</th>
+                <th scope="col">Away Score</th>
+                <th scope="col">Pass Att</th>
+                <th scope="col">Pass Comp</th>
+                <th scope="col">Stat</th>
+                <th scope="col">Stadium Type</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -191,10 +234,11 @@
   const id = params.get("id");
   const stat = params.get("stat");
   const team = params.get('team')
-  const operator = params.get("operator");
+  let operator = params.get("operator");
   const value = params.get("amount");
   const limitStat = statLimitDict[stat]
   let data;
+  
 
   console.log(id)
   console.log(stat)
@@ -276,11 +320,23 @@
     const standingsData = await teamsStandingsResponse.json();
     const opponentRecord = standingsData[opponentId]
 
-    // Get game logs
+    // Get current game logs
     const playerGameLogResponse = await fetch(
-      `http://129.80.84.210/api/nfl/player/passing/game_logs?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}`
+      `http://129.80.84.210/api/nfl/player/passing/game_logs?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&year=${2026}`
     );
     const playerGameLogData = await playerGameLogResponse.json();
+
+    // Get past game logs
+    const pastGameLogResponse = await fetch(
+      `http://129.80.84.210/api/nfl/player/passing/game_logs?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&year=${2025}`
+    );
+    const pastGameLogData = await pastGameLogResponse.json();
+
+    // Get third game logs
+    const thirdGameLogResponse = await fetch(
+      `http://129.80.84.210/api/nfl/player/passing/game_logs?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&year=${2024}`
+    );
+    const thirdGameLogData = await thirdGameLogResponse.json();
 
 
 
@@ -340,7 +396,6 @@
 
     // Update the Player Section of the page
     const pastBetData = document.querySelectorAll('#past-occurrence p');
-    console.log(pastBetData)
 
     const pastOccurrence = pastBetData[0];
     const pastLocationOccurrence = pastBetData[1];
@@ -362,11 +417,105 @@
     thirdStadiumOccurrence.append(`${betOccurrenceDataStadium[2024]['hit_count']} of ${betOccurrenceDataStadium[2024]['total_games']} (${thirdYearOccurrenceStadium})`)
 
     // Populate table section
-    const currentPlayerLogs = document.querySelector('#current_logs tbody');
-    console.log(currentPlayerLogs)
 
+    // Populate current Game Log table
+    const currentPlayerLogsBody = document.querySelector('#current_logs tbody');
+    for (let i = 1; i <= Object.keys(playerGameLogData).length; i++) {
+      const loopObj = playerGameLogData[i]
+      const tableRow = document.createElement('tr')
 
+      tableRow.innerHTML = `<td "data-stat" class="center">${loopObj['player_name']}</td>
+                            <td "data-stat" class="center">${loopObj['position']}</td>
+                            <td "data-stat" class="center">${loopObj['team_name']}</td>
+                            <td "data-stat" class="center">${loopObj['year']}</td>
+                            <td "data-stat" class="center">${loopObj['week']}</td>
+                            <td "data-stat" class="center">${loopObj['home_team']}</td>
+                            <td "data-stat" class="center">${loopObj['home_score']}</td>
+                            <td "data-stat" class="center">${loopObj['away_team']}</td>
+                            <td "data-stat" class="center">${loopObj['away_score']}</td>
+                            <td "data-stat" class="center">${loopObj['pass_att']}</td>
+                            <td "data-stat" class="center">${loopObj['pass_comp']}</td>
+                            <td "data-stat" class="center">${loopObj[stat]}</td>
+                            <td "data-stat" class="center">${loopObj['stadium_type']}</td>`
+
+      if (operator = 'over') {
+        // we want to use >
+        if (loopObj[stat] >= value) {
+          tableRow.classList.add('highlight-row');
+        }} 
+      else {
+        if (loopObj[stat] < value) {
+          tableRow.classList.add('highlight-row');
+        }
+      }
+      currentPlayerLogsBody.appendChild(tableRow)
+    }
     
+    // Populate past Game Log table
+    const pastPlayerLogsBody = document.querySelector('#past_logs tbody');
+    for (let i = 1; i <= Object.keys(pastGameLogData).length; i++) {
+      const loopObj = pastGameLogData[i]
+      const tableRow = document.createElement('tr')
+
+      tableRow.innerHTML = `<td "data-stat" class="center">${loopObj['player_name']}</td>
+                            <td "data-stat" class="center">${loopObj['position']}</td>
+                            <td "data-stat" class="center">${loopObj['team_name']}</td>
+                            <td "data-stat" class="center">${loopObj['year']}</td>
+                            <td "data-stat" class="center">${loopObj['week']}</td>
+                            <td "data-stat" class="center">${loopObj['home_team']}</td>
+                            <td "data-stat" class="center">${loopObj['home_score']}</td>
+                            <td "data-stat" class="center">${loopObj['away_team']}</td>
+                            <td "data-stat" class="center">${loopObj['away_score']}</td>
+                            <td "data-stat" class="center">${loopObj['pass_att']}</td>
+                            <td "data-stat" class="center">${loopObj['pass_comp']}</td>
+                            <td "data-stat" class="center">${loopObj[stat]}</td>
+                            <td "data-stat" class="center">${loopObj['stadium_type']}</td>`
+
+      if (operator = 'over') {
+        // we want to use >
+        if (loopObj[stat] >= value) {
+          tableRow.classList.add('highlight-row');
+        }} 
+      else {
+        if (loopObj[stat] < value) {
+          tableRow.classList.add('highlight-row');
+        }
+      }
+      pastPlayerLogsBody.appendChild(tableRow)
+    }
+
+    // Populate third Game Log table
+    const thirdPlayerLogsBody = document.querySelector('#third_logs tbody');
+    for (let i = 1; i <= Object.keys(thirdGameLogData).length; i++) {
+      const loopObj = thirdGameLogData[i]
+      const tableRow = document.createElement('tr')
+
+      tableRow.innerHTML = `<td "data-stat" class="center">${loopObj['player_name']}</td>
+                            <td "data-stat" class="center">${loopObj['position']}</td>
+                            <td "data-stat" class="center">${loopObj['team_name']}</td>
+                            <td "data-stat" class="center">${loopObj['year']}</td>
+                            <td "data-stat" class="center">${loopObj['week']}</td>
+                            <td "data-stat" class="center">${loopObj['home_team']}</td>
+                            <td "data-stat" class="center">${loopObj['home_score']}</td>
+                            <td "data-stat" class="center">${loopObj['away_team']}</td>
+                            <td "data-stat" class="center">${loopObj['away_score']}</td>
+                            <td "data-stat" class="center">${loopObj['pass_att']}</td>
+                            <td "data-stat" class="center">${loopObj['pass_comp']}</td>
+                            <td "data-stat" class="center">${loopObj[stat]}</td>
+                            <td "data-stat" class="center">${loopObj['stadium_type']}</td>`
+
+      if (operator = 'over') {
+        // we want to use >
+        if (loopObj[stat] >= value) {
+          tableRow.classList.add('highlight-row');
+        }} 
+      else {
+        if (loopObj[stat] < value) {
+          tableRow.classList.add('highlight-row');
+        }
+      }
+      thirdPlayerLogsBody.appendChild(tableRow)
+    }
     // Create span tags for opponent fieldset
     // let opponentName = document.createElement("span");
     // let opponentRec = document.createElement("span");
