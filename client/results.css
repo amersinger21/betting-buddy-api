@@ -40,9 +40,6 @@ header {
 .page-section {
     border: 2px, solid, black;
     padding: 10px 30px 10px 30px;
-    /* border-style: solid;
-    border-color: black; */
-    /* gap: 10%; */
 }
 
 
@@ -62,6 +59,7 @@ fieldset {
     gap: 10px;
     border-style: solid;
     border-color: black;
+    padding: 5px 10px 5px 10px;
 }
 
 #next-opponent {
@@ -71,11 +69,22 @@ fieldset {
 .player-stats-container{
     display: flex;
     justify-content: space-between;
+    margin: auto;
     gap: 10px;
 }
 
 #current-occurrence, #past-occurrence, #third-occurrence {
-    padding-top: 5px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 20px;
+}
+
+
+
+.monthly-occurrences {
+    border: 2px solid black; 
 }
 
 #player-section {

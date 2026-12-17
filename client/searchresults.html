@@ -57,16 +57,27 @@
       </div>
     </div>
 
-    <h2>Player Name</h2>
     <div id='player-section'>
+      <h2>Player Name</h2>
       <div class="player-stats-container">
         <div class="player-stats">
-          <fieldset id="current-occurrence">
+          <fieldset class="container" id="current-occurrence">
             <legend><h2>2026</h2></legend>
-            <p><strong>Bet Occurrence: </strong></p>
-            <p><strong>Bet Occurrence at H/A </strong></p>
-            <p><strong>Bet Occurrence Outdoor/Indoor </strong></p>
-            <p><strong>Bet Occurrence vs Opponent: </strong></p> 
+            <div>
+              <h2>Bet Occurrences: </h2>
+              <p><strong>Overall: </strong></p>
+              <p><strong>  </strong></p>
+              <p><strong>Bet Occurrence Outdoor/Indoor </strong></p>
+              <p><strong>Bet Occurrence vs Opponent: </strong></p> 
+            </div>
+            <div id="current-month">
+              <h2>Bet Occurrences by Month: </h2>
+              <p><strong>September: </strong></p>
+              <p><strong>October: </strong></p>
+              <p><strong>November: </strong></p>
+              <p><strong>December: </strong></p>
+              <p><strong>January: </strong></p>
+            </div>
           </fieldset>
         </div>
         <div class="player-logs">
@@ -95,11 +106,22 @@
       </div>
       <div class="player-stats-container">
         <div class="player-stats">
-          <fieldset id="past-occurrence">
+          <fieldset class="container" id="past-occurrence">
             <legend><h2>2025</h2></legend>
-            <p><strong>Bet Occurrence: </strong></p>
-            <p><strong>Bet Occurrence at H/A </strong></p>
-            <p><strong>Bet Occurrence Outdoor/Indoor </strong></p>
+            <div>
+              <h2>Bet Occurrences: </h2>
+              <p><strong>Bet Occurrence: </strong></p>
+              <p><strong>Bet Occurrence at H/A </strong></p>
+              <p><strong>Bet Occurrence Outdoor/Indoor </strong></p>
+            </div>
+            <div id="past-month">
+              <h2>Bet Occurrences by Month: </h2>
+              <p><strong>September: </strong></p>
+              <p><strong>October: </strong></p>
+              <p><strong>November: </strong></p>
+              <p><strong>December: </strong></p>
+              <p><strong>January: </strong></p>
+            </div>
           </fieldset>
         </div>
         <div class="player-logs">
@@ -131,11 +153,22 @@
       </div>
       <div class="player-stats-container">
         <div class="player-stats">
-          <fieldset id="third-occurrence">
+          <fieldset class="container" id="third-occurrence">
             <legend><h2>2024</h2></legend>
-            <p><strong>Bet Occurrence: </strong></p>
-            <p><strong>Bet Occurrence at H/A </strong></p>
-            <p><strong>Bet Occurrence Outdoor/Indoor </strong></p>
+            <div>
+               <h2>Bet Occurrences: </h2>
+                <p><strong>Bet Occurrence: </strong></p>
+                <p><strong>Bet Occurrence at H/A </strong></p>
+                <p><strong>Bet Occurrence Outdoor/Indoor </strong></p>
+            </div>
+            <div id="third-month">
+              <h2>Bet Occurrences by Month: </h2>
+              <p><strong>September: </strong></p>
+              <p><strong>October: </strong></p>
+              <p><strong>November: </strong></p>
+              <p><strong>December: </strong></p>
+              <p><strong>January: </strong></p>
+            </div>
           </fieldset>
         </div>
         <div class="player-logs">
@@ -269,11 +302,14 @@
     let awayTeam = nextGameData['away_id']
     let opponentId = 0
     let location = ''
+    let gameLocation = ''
     if (homeTeam = team_id) {
       opponentId = awayTeam;
+      gameLocation = 'Home'
       location = 'home_id'
     } else {
       opponentId = homeTeam;
+      gameLocation = 'Away'
       location = 'away_id'
     }
     const opponentName = nflTeamArray[opponentId]
@@ -314,30 +350,29 @@
     const gamesVsOpp =  betOccurrenceDataOpp[2026]['total_games'] + betOccurrenceDataOpp[2025]['total_games'] + betOccurrenceDataOpp[2024]['total_games'] + betOccurrenceDataOpp[2023]['total_games'] + betOccurrenceDataOpp[2022]['total_games']
 
     // Get team in games standings
-    const teamsStandingsResponse = await fetch(
-      `http://129.80.84.210/api/nfl/game/standings?team_id=${team_id}&opp_id=${opponentId}`
-    );
+    const teamsStandingsResponse = await fetch(`http://129.80.84.210/api/nfl/game/standings?team_id=${team_id}&opp_id=${opponentId}`);
     const standingsData = await teamsStandingsResponse.json();
     const opponentRecord = standingsData[opponentId]
 
-    // Get current game logs
+    // Get current/past/third game logs
     const playerGameLogResponse = await fetch(
-      `http://129.80.84.210/api/nfl/player/passing/game_logs?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&year=${2026}`
-    );
+        `http://129.80.84.210/api/nfl/player/passing/game_logs?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&year=${2026}`);
     const playerGameLogData = await playerGameLogResponse.json();
 
-    // Get past game logs
     const pastGameLogResponse = await fetch(
-      `http://129.80.84.210/api/nfl/player/passing/game_logs?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&year=${2025}`
-    );
+      `http://129.80.84.210/api/nfl/player/passing/game_logs?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&year=${2025}`);
     const pastGameLogData = await pastGameLogResponse.json();
 
-    // Get third game logs
     const thirdGameLogResponse = await fetch(
-      `http://129.80.84.210/api/nfl/player/passing/game_logs?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&year=${2024}`
-    );
+      `http://129.80.84.210/api/nfl/player/passing/game_logs?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&year=${2024}`);
     const thirdGameLogData = await thirdGameLogResponse.json();
 
+    // Get bet month and year occurrence
+    const betOcurrenceMonthYearResponse = await fetch(
+      `http://129.80.84.210/api/nfl/player/pass_stats/month_year?id=${id}&stat=${stat}&value=${value}&operator=${operator}`
+    );
+    const betOcurrenceMonthYearData = await betOcurrenceMonthYearResponse.json();
+    console.log(betOcurrenceMonthYearData)
 
 
     // located body tag and create div element and then two p elements and pupulate with name / pos / team
@@ -377,48 +412,76 @@
 
     nextTeam.append(opponentName)
     nextTeamRecord.append(` ${opponentRecord['wins']}-${opponentRecord['losses']}-${opponentRecord['ties']} (${Math.round(opponentRecord['win_loss_percentage'] * 100)}%)`)
-    // nextTeamRecord.append(`${nextGameData['weight']}`)
 
-    // Update the Player Section of the page
+
+    // Update the Player Section of the page current/past/third
     const currentBetData = document.querySelectorAll('#current-occurrence p');
-    console.log(currentBetData)
-
     const currentOccurrence = currentBetData[0];
     const currentLocationOccurrence = currentBetData[1];
     const currentStadiumOccurrence = currentBetData[2];
     const currentOpponentOccurrence = currentBetData[3];
-
     currentOccurrence.append(`${betOccurrenceData[2026]['hit_count']} of ${betOccurrenceData[2026]['total_games']} (${currentYearOccurrence})`)
-    currentLocationOccurrence.append(`${betOccurrenceDataHomeAway[2026]['hit_count']} of ${betOccurrenceDataHomeAway[2026]['total_games']} (${currentYearOccurrenceHomeAway})`)
+    currentLocationOccurrence.innerHTML = `<strong>At ${gameLocation}:</strong> ${betOccurrenceDataHomeAway[2026]['hit_count']} of ${betOccurrenceDataHomeAway[2026]['total_games']} (${currentYearOccurrenceHomeAway})`
     currentStadiumOccurrence.append(`${betOccurrenceDataStadium[2026]['hit_count']} of ${betOccurrenceDataStadium[2026]['total_games']} (${currentYearOccurrenceStadium})`)
     currentOpponentOccurrence.append(`${hitsVsOpp} of ${gamesVsOpp} (${(hitsVsOpp / gamesVsOpp) * 100}%)`)
 
-
-    // Update the Player Section of the page
     const pastBetData = document.querySelectorAll('#past-occurrence p');
-
     const pastOccurrence = pastBetData[0];
     const pastLocationOccurrence = pastBetData[1];
     const pastStadiumOccurrence = pastBetData[2];
-
     pastOccurrence.append(`${betOccurrenceData[2025]['hit_count']} of ${betOccurrenceData[2025]['total_games']} (${currentYearOccurrence})`)
-    pastLocationOccurrence.append(`${betOccurrenceDataHomeAway[2025]['hit_count']} of ${betOccurrenceDataHomeAway[2025]['total_games']} (${pastYearOccurrenceHomeAway})`)
+    pastLocationOccurrence.innerHTML = `<strong>At ${gameLocation}:</strong> ${betOccurrenceDataHomeAway[2025]['hit_count']} of ${betOccurrenceDataHomeAway[2025]['total_games']} (${pastYearOccurrenceHomeAway})`
     pastStadiumOccurrence.append(`${betOccurrenceDataStadium[2025]['hit_count']} of ${betOccurrenceDataStadium[2025]['total_games']} (${pastYearOccurrenceStadium})`)
 
-    // Update the Player Section of the page
     const thirdBetData = document.querySelectorAll('#third-occurrence p');
-
     const thirdOccurrence = thirdBetData[0];
     const thirdLocationOccurrence = thirdBetData[1];
     const thirdStadiumOccurrence = thirdBetData[2];
-
     thirdOccurrence.append(`${betOccurrenceData[2024]['hit_count']} of ${betOccurrenceData[2024]['total_games']} (${thirdYearOccurrence})`)
-    thirdLocationOccurrence.append(`${betOccurrenceDataHomeAway[2024]['hit_count']} of ${betOccurrenceDataHomeAway[2024]['total_games']} (${thirdYearOccurrenceHomeAway})`)
+    thirdLocationOccurrence.innerHTML = `<strong>At ${gameLocation}:</strong> ${betOccurrenceDataHomeAway[2024]['hit_count']} of ${betOccurrenceDataHomeAway[2024]['total_games']} (${thirdYearOccurrenceHomeAway})`
     thirdStadiumOccurrence.append(`${betOccurrenceDataStadium[2024]['hit_count']} of ${betOccurrenceDataStadium[2024]['total_games']} (${thirdYearOccurrenceStadium})`)
 
-    // Populate table section
 
-    // Populate current Game Log table
+    // Populate Current/Past/Third Bet Occurrences by Month
+    const currentMonthYearTag = document.querySelectorAll('#current-month p');
+    const currentSept = currentMonthYearTag[0];
+    const currentOct = currentMonthYearTag[1];
+    const currentNov = currentMonthYearTag[2];
+    const currentDec = currentMonthYearTag[3];
+    const currentJan = currentMonthYearTag[4];
+    currentSept.append(`${betOcurrenceMonthYearData[2026]['count']['Sep']} of ${betOcurrenceMonthYearData[2026]['games']['Sep']} (${betOcurrenceMonthYearData[2026]['percent']['Sep']}%)`)
+    currentOct.append(`${betOcurrenceMonthYearData[2026]['count']['Oct']} of ${betOcurrenceMonthYearData[2026]['games']['Oct']} (${betOcurrenceMonthYearData[2026]['percent']['Oct']}%)`)
+    currentNov.append(`${betOcurrenceMonthYearData[2026]['count']['Nov']} of ${betOcurrenceMonthYearData[2026]['games']['Nov']} (${betOcurrenceMonthYearData[2026]['percent']['Nov']}%)`)
+    currentDec.append(`${betOcurrenceMonthYearData[2026]['count']['Dec']} of ${betOcurrenceMonthYearData[2026]['games']['Dec']} (${betOcurrenceMonthYearData[2026]['percent']['Dec']}%)`)
+    currentJan.append(`${betOcurrenceMonthYearData[2026]['count']['Jan']} of ${betOcurrenceMonthYearData[2026]['games']['Jan']} (${betOcurrenceMonthYearData[2026]['percent']['Jan']}%)`)
+
+    const pastMonthYearTag = document.querySelectorAll('#past-month p');
+    const pastSept = pastMonthYearTag[0];
+    const pastOct = pastMonthYearTag[1];
+    const pastNov = pastMonthYearTag[2];
+    const pastDec = pastMonthYearTag[3];
+    const pastJan = pastMonthYearTag[4];
+    pastSept.append(`${betOcurrenceMonthYearData[2025]['count']['Sep']} of ${betOcurrenceMonthYearData[2025]['games']['Sep']} (${betOcurrenceMonthYearData[2025]['percent']['Sep']}%)`)
+    pastOct.append(`${betOcurrenceMonthYearData[2025]['count']['Oct']} of ${betOcurrenceMonthYearData[2025]['games']['Oct']} (${betOcurrenceMonthYearData[2025]['percent']['Oct']}%)`)
+    pastNov.append(`${betOcurrenceMonthYearData[2025]['count']['Nov']} of ${betOcurrenceMonthYearData[2025]['games']['Nov']} (${betOcurrenceMonthYearData[2025]['percent']['Nov']}%)`)
+    pastDec.append(`${betOcurrenceMonthYearData[2025]['count']['Dec']} of ${betOcurrenceMonthYearData[2025]['games']['Dec']} (${betOcurrenceMonthYearData[2025]['percent']['Dec']}%)`)
+    pastJan.append(`${betOcurrenceMonthYearData[2025]['count']['Jan']} of ${betOcurrenceMonthYearData[2025]['games']['Jan']} (${betOcurrenceMonthYearData[2025]['percent']['Jan']}%)`)
+
+    const thirdMonthYearTag = document.querySelectorAll('#third-month p');
+    const thirdSept = thirdMonthYearTag[0];
+    const thirdOct = thirdMonthYearTag[1];
+    const thirdNov = thirdMonthYearTag[2];
+    const thirdDec = thirdMonthYearTag[3];
+    const thirdJan = thirdMonthYearTag[4];
+    thirdSept.append(`${betOcurrenceMonthYearData[2024]['count']['Sep']} of ${betOcurrenceMonthYearData[2024]['games']['Sep']} (${betOcurrenceMonthYearData[2024]['percent']['Sep']}%)`)
+    thirdOct.append(`${betOcurrenceMonthYearData[2024]['count']['Oct']} of ${betOcurrenceMonthYearData[2024]['games']['Oct']} (${betOcurrenceMonthYearData[2024]['percent']['Oct']}%)`)
+    thirdNov.append(`${betOcurrenceMonthYearData[2024]['count']['Nov']} of ${betOcurrenceMonthYearData[2024]['games']['Nov']} (${betOcurrenceMonthYearData[2024]['percent']['Nov']}%)`)
+    thirdDec.append(`${betOcurrenceMonthYearData[2024]['count']['Dec']} of ${betOcurrenceMonthYearData[2024]['games']['Dec']} (${betOcurrenceMonthYearData[2024]['percent']['Dec']}%)`)
+    thirdJan.append(`${betOcurrenceMonthYearData[2024]['count']['Jan']} of ${betOcurrenceMonthYearData[2024]['games']['Jan']} (${betOcurrenceMonthYearData[2024]['percent']['Jan']}%)`)
+  
+
+  
+    // Populate current/past/third Game Log table
     const currentPlayerLogsBody = document.querySelector('#current_logs tbody');
     for (let i = 1; i <= Object.keys(playerGameLogData).length; i++) {
       const loopObj = playerGameLogData[i]
@@ -450,8 +513,7 @@
       }
       currentPlayerLogsBody.appendChild(tableRow)
     }
-    
-    // Populate past Game Log table
+
     const pastPlayerLogsBody = document.querySelector('#past_logs tbody');
     for (let i = 1; i <= Object.keys(pastGameLogData).length; i++) {
       const loopObj = pastGameLogData[i]
@@ -484,7 +546,6 @@
       pastPlayerLogsBody.appendChild(tableRow)
     }
 
-    // Populate third Game Log table
     const thirdPlayerLogsBody = document.querySelector('#third_logs tbody');
     for (let i = 1; i <= Object.keys(thirdGameLogData).length; i++) {
       const loopObj = thirdGameLogData[i]
