@@ -314,6 +314,10 @@
     }
     const opponentName = nflTeamArray[opponentId]
 
+    // Get info of the stadium the game is going to be in
+
+
+
     // Get bet occurrence information
     const betOccurrenceResponse = await fetch(
       `http://129.80.84.210/api/nfl/player/pass_stats?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&split=bing`
