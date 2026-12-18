@@ -81,6 +81,23 @@ fieldset {
     gap: 20px;
 }
 
+#top-players {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.top-five {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 5px;
+    border: 2px solid black; 
+}
+
+.top-five-table th{
+    font-size: 12px;
+}
 
 
 .monthly-occurrences {

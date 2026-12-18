@@ -57,6 +57,71 @@
       </div>
     </div>
 
+    <hr/>
+    <div id="top-players">
+      <div class="top-five">
+        <h3>Top 5 Passing Leaders</h3>
+          <table class="top-five-table">
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Name</th>
+                <th scope="col">Position</th>
+                <th scope="col">Team</th>
+                <th scope="col">Pass Att</th>
+                <th scope="col">Pass Comp</th>
+                <th scope="col">Pass Yards</th>
+                <th scope="col">Pass TD</th>
+                <th scope="col">Longest Pass</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+      </div>
+      <div class="top-five">
+        <h3>Top 5 Rushing Leaders</h3>
+        <table class="top-five-table">
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Name</th>
+                <th scope="col">Position</th>
+                <th scope="col">Team</th>
+                <th scope="col">Pass Att</th>
+                <th scope="col">Pass Comp</th>
+                <th scope="col">Pass Yards</th>
+                <th scope="col">Pass TD</th>
+                <th scope="col">Longest Pass</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+      </div>
+      <div class="top-five">
+        <h3>Top 5 Receiving Leaders</h3>
+        <table class="top-five-table">
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Name</th>
+              <th scope="col">Position</th>
+              <th scope="col">Team</th>
+              <th scope="col">Pass Att</th>
+              <th scope="col">Pass Comp</th>
+              <th scope="col">Pass Yards</th>
+              <th scope="col">Pass TD</th>
+              <th scope="col">Longest Pass</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <hr/>
+
     <div id='player-section'>
       <h2>Player Name</h2>
       <div class="player-stats-container">
@@ -311,15 +376,17 @@
       opponentId = homeTeam;
       gameLocation = 'Away'
       location = 'away_id'
+
     }
     const opponentName = nflTeamArray[opponentId]
-    const stadType = nextGameData['stadium_type'].charAt(0).toUpperCase() + nextGameData['stadium_type'].slice(1);
-    console.log(stadType)
+    const stadType = nextGameData['stadium_type'];
+    const stadTypeText = nextGameData['stadium_type'].charAt(0).toUpperCase() + nextGameData['stadium_type'].slice(1);
+
 
     // Get info of the stadium the game is going to be in
 
 
-
+  
     // Get bet occurrence information
     const betOccurrenceResponse = await fetch(
       `http://129.80.84.210/api/nfl/player/pass_stats?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&split=bing`
@@ -340,7 +407,7 @@
 
     // Get bet occurrence stadium_type information
     const betOccurrenceResponseStadium = await fetch(
-      `http://129.80.84.210/api/nfl/player/pass_stats?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&split=stadium&team_id=${team_id}`
+      `http://129.80.84.210/api/nfl/player/pass_stats?id=${id}&stat=${stat}&value=${value}&operator=${operator}&opp_id=${opponentId}&split=stadium&stad_type=${stadType}`
     );
     const betOccurrenceDataStadium = await betOccurrenceResponseStadium.json();
     const currentYearOccurrenceStadium = `${betOccurrenceDataStadium[2026]['hit_percentage']}%`
@@ -428,8 +495,8 @@
     const currentOpponentOccurrence = currentBetData[3];
     currentOccurrence.append(`${betOccurrenceData[2026]['hit_count']} of ${betOccurrenceData[2026]['total_games']} (${currentYearOccurrence})`)
     currentLocationOccurrence.innerHTML = `<strong>At ${gameLocation}:</strong> ${betOccurrenceDataHomeAway[2026]['hit_count']} of ${betOccurrenceDataHomeAway[2026]['total_games']} (${currentYearOccurrenceHomeAway})`
-    currentStadiumOccurrence.innerHTML = `<strong>${stadType}:</strong> ${betOccurrenceDataStadium[2026]['hit_count']} of ${betOccurrenceDataStadium[2026]['total_games']} (${currentYearOccurrenceStadium})`
-    currentOpponentOccurrence.append(`${hitsVsOpp} of ${gamesVsOpp} (${(hitsVsOpp / gamesVsOpp) * 100}%)`)
+    currentStadiumOccurrence.innerHTML = `<strong>${stadTypeText}:</strong> ${betOccurrenceDataStadium[2026]['hit_count']} of ${betOccurrenceDataStadium[2026]['total_games']} (${currentYearOccurrenceStadium})`
+    currentOpponentOccurrence.innerHTML = `<strong>Vs ${opponentName}:</strong> ${hitsVsOpp} of ${gamesVsOpp} (${(hitsVsOpp / gamesVsOpp) * 100}%)`
 
     const pastBetData = document.querySelectorAll('#past-occurrence p');
     const pastOccurrence = pastBetData[0];
@@ -437,7 +504,7 @@
     const pastStadiumOccurrence = pastBetData[2];
     pastOccurrence.append(`${betOccurrenceData[2025]['hit_count']} of ${betOccurrenceData[2025]['total_games']} (${currentYearOccurrence})`)
     pastLocationOccurrence.innerHTML = `<strong>At ${gameLocation}:</strong> ${betOccurrenceDataHomeAway[2025]['hit_count']} of ${betOccurrenceDataHomeAway[2025]['total_games']} (${pastYearOccurrenceHomeAway})`
-    pastStadiumOccurrence.innerHTML = `<strong>${stadType}:</strong> ${betOccurrenceDataStadium[2025]['hit_count']} of ${betOccurrenceDataStadium[2025]['total_games']} (${pastYearOccurrenceStadium})`
+    pastStadiumOccurrence.innerHTML = `<strong>${stadTypeText}:</strong> ${betOccurrenceDataStadium[2025]['hit_count']} of ${betOccurrenceDataStadium[2025]['total_games']} (${pastYearOccurrenceStadium})`
 
     const thirdBetData = document.querySelectorAll('#third-occurrence p');
     const thirdOccurrence = thirdBetData[0];
@@ -445,7 +512,7 @@
     const thirdStadiumOccurrence = thirdBetData[2];
     thirdOccurrence.append(`${betOccurrenceData[2024]['hit_count']} of ${betOccurrenceData[2024]['total_games']} (${thirdYearOccurrence})`)
     thirdLocationOccurrence.innerHTML = `<strong>At ${gameLocation}:</strong> ${betOccurrenceDataHomeAway[2024]['hit_count']} of ${betOccurrenceDataHomeAway[2024]['total_games']} (${thirdYearOccurrenceHomeAway})`
-    thirdStadiumOccurrence.innerHTML = `<strong>${stadType}:</strong> ${betOccurrenceDataStadium[2024]['hit_count']} of ${betOccurrenceDataStadium[2024]['total_games']} (${thirdYearOccurrenceStadium})`
+    thirdStadiumOccurrence.innerHTML = `<strong>${stadTypeText}:</strong> ${betOccurrenceDataStadium[2024]['hit_count']} of ${betOccurrenceDataStadium[2024]['total_games']} (${thirdYearOccurrenceStadium})`
 
 
     // Populate Current/Past/Third Bet Occurrences by Month
