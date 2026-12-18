@@ -143,6 +143,7 @@ def nfl_pass_stat_occurrence():
     operator = request.args.get('operator', None)
     opp_id = int(request.args.get('opp_id', None))
     split = request.args.get('split', None)
+    location = request.args.get('location', None)
     stad_type = request.args.get('stad_type', None)
     team_id = request.args.get('team_id', None)
 
@@ -173,14 +174,14 @@ def nfl_pass_stat_occurrence():
                             AND nfl_player_passing.{column_name} {symb} {value}
                             AND nfl_games.year >= {nfl_third_year}"""
     elif split == 'home_away':
-        where_clause = f"""WHERE nfl_player_passing.player_id = 847 AND stadium.stadium_type = '{stad_type}'"""
+        where_clause = f"""WHERE nfl_player_passing.player_id = {player_id} AND
+                                    team.id = nfl_games.{location}"""
     elif split == 'opponent':
         where_clause = f"""WHERE nfl_player_passing.player_id = {player_id}                                         
                             AND ((team.id = nfl_games.home_id AND nfl_games.away_id = {opp_id}) 
                             OR (team.id = nfl_games.away_id AND nfl_games.home_id = {opp_id}))"""
     elif split == 'stadium':
-        where_clause = f"""WHERE nfl_player_passing.player_id = {player_id} 
-                                AND stadium.team_id = '{team_id}'"""
+        where_clause = f"""WHERE nfl_player_passing.player_id = {player_id} AND stadium.stadium_type = '{stad_type}'"""
     else:
         where_clause = f"""WHERE (nfl_player_passing.player_id = {player_id})
                             AND nfl_games.year >= 2022"""
@@ -192,15 +193,15 @@ def nfl_pass_stat_occurrence():
                         COUNT(CASE WHEN {column_name} {symb} {value} THEN 1 END) AS hit_count,
                         COUNT(nfl_games.week) AS "game_count"
                         FROM 
-                            nfl_player_passing
+                	          nfl_player_passing
                         JOIN	
                             nfl_games on nfl_games.id = nfl_player_passing.game_id
                         JOIN
-	                          player ON player.id = nfl_player_passing.player_id
+                            player ON player.id = nfl_player_passing.player_id
                         JOIN
-	                          team ON team.id = nfl_player_passing.team_id
+                            team ON team.id = nfl_player_passing.team_id
                         JOIN
-	                          stadium ON stadium.team_id = nfl_player_passing.team_id
+                            stadium ON stadium.team_id = nfl_games.home_id
                         {where_clause}
                         group by year'''
     cursor.execute(player_query)
