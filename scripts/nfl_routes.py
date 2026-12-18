@@ -143,7 +143,7 @@ def nfl_pass_stat_occurrence():
     operator = request.args.get('operator', None)
     opp_id = int(request.args.get('opp_id', None))
     split = request.args.get('split', None)
-    location = request.args.get('location', None)
+    stad_type = request.args.get('stad_type', None)
     team_id = request.args.get('team_id', None)
 
     symb = '>='
@@ -173,8 +173,7 @@ def nfl_pass_stat_occurrence():
                             AND nfl_player_passing.{column_name} {symb} {value}
                             AND nfl_games.year >= {nfl_third_year}"""
     elif split == 'home_away':
-        where_clause = f"""WHERE nfl_player_passing.player_id = {player_id} AND
-                                    team.id = nfl_games.{location}"""
+        where_clause = f"""WHERE nfl_player_passing.player_id = 847 AND stadium.stadium_type = '{stad_type}'"""
     elif split == 'opponent':
         where_clause = f"""WHERE nfl_player_passing.player_id = {player_id}                                         
                             AND ((team.id = nfl_games.home_id AND nfl_games.away_id = {opp_id}) 
