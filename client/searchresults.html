@@ -313,6 +313,8 @@
       location = 'away_id'
     }
     const opponentName = nflTeamArray[opponentId]
+    const stadType = nextGameData['stadium_type'].charAt(0).toUpperCase() + nextGameData['stadium_type'].slice(1);
+    console.log(stadType)
 
     // Get info of the stadium the game is going to be in
 
@@ -426,7 +428,7 @@
     const currentOpponentOccurrence = currentBetData[3];
     currentOccurrence.append(`${betOccurrenceData[2026]['hit_count']} of ${betOccurrenceData[2026]['total_games']} (${currentYearOccurrence})`)
     currentLocationOccurrence.innerHTML = `<strong>At ${gameLocation}:</strong> ${betOccurrenceDataHomeAway[2026]['hit_count']} of ${betOccurrenceDataHomeAway[2026]['total_games']} (${currentYearOccurrenceHomeAway})`
-    currentStadiumOccurrence.append(`${betOccurrenceDataStadium[2026]['hit_count']} of ${betOccurrenceDataStadium[2026]['total_games']} (${currentYearOccurrenceStadium})`)
+    currentStadiumOccurrence.innerHTML = `<strong>${stadType}:</strong> ${betOccurrenceDataStadium[2026]['hit_count']} of ${betOccurrenceDataStadium[2026]['total_games']} (${currentYearOccurrenceStadium})`
     currentOpponentOccurrence.append(`${hitsVsOpp} of ${gamesVsOpp} (${(hitsVsOpp / gamesVsOpp) * 100}%)`)
 
     const pastBetData = document.querySelectorAll('#past-occurrence p');
@@ -435,7 +437,7 @@
     const pastStadiumOccurrence = pastBetData[2];
     pastOccurrence.append(`${betOccurrenceData[2025]['hit_count']} of ${betOccurrenceData[2025]['total_games']} (${currentYearOccurrence})`)
     pastLocationOccurrence.innerHTML = `<strong>At ${gameLocation}:</strong> ${betOccurrenceDataHomeAway[2025]['hit_count']} of ${betOccurrenceDataHomeAway[2025]['total_games']} (${pastYearOccurrenceHomeAway})`
-    pastStadiumOccurrence.append(`${betOccurrenceDataStadium[2025]['hit_count']} of ${betOccurrenceDataStadium[2025]['total_games']} (${pastYearOccurrenceStadium})`)
+    pastStadiumOccurrence.innerHTML = `<strong>${stadType}:</strong> ${betOccurrenceDataStadium[2025]['hit_count']} of ${betOccurrenceDataStadium[2025]['total_games']} (${pastYearOccurrenceStadium})`
 
     const thirdBetData = document.querySelectorAll('#third-occurrence p');
     const thirdOccurrence = thirdBetData[0];
@@ -443,7 +445,7 @@
     const thirdStadiumOccurrence = thirdBetData[2];
     thirdOccurrence.append(`${betOccurrenceData[2024]['hit_count']} of ${betOccurrenceData[2024]['total_games']} (${thirdYearOccurrence})`)
     thirdLocationOccurrence.innerHTML = `<strong>At ${gameLocation}:</strong> ${betOccurrenceDataHomeAway[2024]['hit_count']} of ${betOccurrenceDataHomeAway[2024]['total_games']} (${thirdYearOccurrenceHomeAway})`
-    thirdStadiumOccurrence.append(`${betOccurrenceDataStadium[2024]['hit_count']} of ${betOccurrenceDataStadium[2024]['total_games']} (${thirdYearOccurrenceStadium})`)
+    thirdStadiumOccurrence.innerHTML = `<strong>${stadType}:</strong> ${betOccurrenceDataStadium[2024]['hit_count']} of ${betOccurrenceDataStadium[2024]['total_games']} (${thirdYearOccurrenceStadium})`
 
 
     // Populate Current/Past/Third Bet Occurrences by Month
