@@ -98,7 +98,6 @@ def nfl_player_next_game():
     json_output = jsonify(json_output)
     json_output.headers.add("Access-Control-Allow-Origin", "*")
     return json_output
-
 @nfl.route('/nfl/game/standings', methods=['GET'])
 def nfl_team_standings():
     team_id = int(request.args.get('team_id', None))
@@ -322,6 +321,8 @@ def nfl_pass_stat_occurrence_my():
     json_output.headers.add("Access-Control-Allow-Origin", "*")
     return json_output
 
+
+# NFL Top 5 Passing/Receiving/Rushing Players
 @nfl.route('/nfl/player/top_five', methods=['GET'])
 def nfl_top_five_stats():
     tag = request.args.get('tag', None)
@@ -2283,6 +2284,7 @@ def nfl_team_te_splits():
 
     return f"nfl_defense_te_splits has been updated with the most recent {json_dict['year']} data."
 
+
 # NFL PLAYER RED ZONE (PASS/RUSH/REC)
 @nfl.route('/nfl/player/rz/passing', methods=['POST', 'PUT'])
 def nfl_red_zone_passing():
@@ -2616,52 +2618,6 @@ def nfl_player_receiving():
 
     return f"nfl_player_receiving has been updated with most recent data."
 
-
-@nfl.route('/nfl/player_stats', methods=['POST'])
-def nfl_player_stats():
-    file = request.files['nfl_game_log']
-
-    # Read CSV data
-    df = pd.read_csv(file)
-
-    for ind, row in df.iterrows():
-        connection = create_connection()
-        cursor = connection.cursor()
-
-        json_dict = {'game_id': int(row['game_id']),
-                     'player_id': int(row['player_id']),
-                     'team_id': int(row['team_id']),
-                     'opp_id': int(row['opp_id']),
-                     'pass_att': int(row['pass_att']),
-                     'pass_comp': int(row['pass_comp']),
-                     'pass_yards': int(row['pass_yards']),
-                     'pass_td': int(row['pass_td']),
-                     'pass_longest': int(row['pass_longest']),
-                     'int': int(row['int']),
-                     'sacks': int(row['sacks']),
-                     'rush_att': int(row['rush_att']),
-                     'rush_yards': int(row['rush_yards']),
-                     'rush_td': int(row['rush_td']),
-                     'rush_longest': int(row['rush_longest']),
-                     'targets': int(row['targets']),
-                     'rec': int(row['rec']),
-                     'rec_yards': int(row['rec_yards']),
-                     'rec_td': int(row['rec_td']),
-                     'rec_longest': int(row['rec_longest']),
-                     'fumbles': int(row['fumbles']),
-                     'home_id': int(row['home_id'])}
-        values = list(json_dict.values())
-
-        cursor.execute("""INSERT INTO nfl_player_stats (game_id, player_id, team_id, opp_id, pass_att, pass_comp, pass_yards, pass_td, pass_longest, 
-                        ints, sacks, rush_att, rush_yards, rush_td, rush_longest, targets, rec, rec_yards, rec_td, rec_longest, fumbles, home_id) 
-                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
-                       (values))
-
-        connection.commit()
-        print(f"game_stats have been added to nfl_player_stats table.")
-
-
-    return f"nfl_player_stats has been u[dated ."
 
 
 
