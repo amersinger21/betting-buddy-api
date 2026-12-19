@@ -322,6 +322,100 @@ def nfl_pass_stat_occurrence_my():
     json_output.headers.add("Access-Control-Allow-Origin", "*")
     return json_output
 
+@nfl.route('/nfl/player/top_five', methods=['GET'])
+def nfl_top_five_stats():
+    tag = request.args.get('tag', None)
+
+    json_output = {}
+    column_dict = {
+        'passing': ['Name', 'Position', 'Team',	'Att',	'Comp',	'Yards', 'TD', 'Lng'],
+        'rushing': ['Name', 'Position', 'Team',	'Att',	'Yards',	'TD', 'Lng'],
+        'receiving': ['Name', 'Position', 'Team',	'Tgt', 'Rec', 'Yards', 'TD', 'Lng'],
+    }
+    field_dict = {
+        'passing': """SUM(nfl_player_passing.pass_att) AS Att,
+                        SUM(nfl_player_passing.pass_comp) AS Cmp,
+                        SUM(nfl_player_passing.pass_yards) AS Yards,
+                        SUM(nfl_player_passing.pass_td) AS TD,
+                        MAX(nfl_player_passing.pass_longest) AS Lng""",
+        'rushing': """SUM(nfl_player_rushing.rush_att) AS Att,
+                        SUM(nfl_player_rushing.rush_yards) AS Yards,
+                        sUM(nfl_player_rushing.rush_td) AS TD,
+                        SUM(nfl_player_rushing.rush_longest) AS Lng""",
+        'receiving': """SUM(nfl_player_receiving.targets) AS Tgt,
+                        SUM(nfl_player_receiving.rec) AS Rec,
+                        sUM(nfl_player_receiving.rec_yards) AS Yards,
+                        SUM(nfl_player_receiving.rec_td) AS TD,
+                        MAX(nfl_player_receiving.rec_longest) AS Lng"""
+    }
+    table_dict = {
+        'passing': "nfl_player_passing",
+        'rushing': "nfl_player_rushing",
+        'receiving': "nfl_player_receiving"
+    }
+
+    # GET ALL GAME LOGS - Create a query, cursor and result list. Loop through list and merge to create 'df_all_games'
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    player_query = f'''SELECT CONCAT(player.first_name, ' ', player.last_name) AS player_name, nfl_games.year, 
+                            team.name, {field_dict[tag]}
+        FROM {table_dict[tag]}
+        JOIN
+            player ON player.id = {table_dict[tag]}.player_id
+        JOIN
+            nfl_games ON nfl_games.id = {table_dict[tag]}.game_id
+        JOIN
+	          team ON team.id = {table_dict[tag]}.team_id
+        WHERE
+            nfl_games.year = 2026
+        GROUP BY	
+            player_name, team.name
+        ORDER BY 
+            Yards DESC
+        LIMIT 5;'''
+    cursor.execute(player_query)
+    results = list(cursor.fetchall())
+
+    df_logs = pd.DataFrame(results, columns=column_dict[tag]).reset_index(drop=True).sort_values(['Yards'], ascending=False)
+
+    row_indicator = 1
+    for ind, row in df_logs.iterrows():
+        if tag == 'passing':
+            row_dict = {'rank': row_indicator,
+                   'player_name': row['Name'],
+                   'pos': row['Position'],
+                   'team_name': row['Team'],
+                   'att': row['Att'],
+                   'comp': row['Comp'],
+                   'yards': row['Yards'],
+                   'td': row['TD'],
+                   'lng': row['Lng']}
+        elif tag == 'rushing':
+            row_dict = {'rank': row_indicator,
+                        'player_name': row['Name'],
+                        'pos': row['Position'],
+                        'team_name': row['Team'],
+                        'att': row['Att'],
+                        'yards': row['Yards'],
+                        'td': row['TD'],
+                        'lng': row['Lng']}
+        else:
+            row_dict = {'rank': row_indicator,
+                        'player_name': row['Name'],
+                        'pos': row['Position'],
+                        'team_name': row['Team'],
+                        'targets': row['Tgt'],
+                        'rec': row['Rec'],
+                        'yards': row['Yards'],
+                        'td': row['TD'],
+                        'lng': row['Lng']}
+        json_output[row_indicator] = row_dict
+        row_indicator += 1
+
+    json_output = jsonify(json_output)
+    json_output.headers.add("Access-Control-Allow-Origin", "*")
+    return json_output
 
 @nfl.route('/nfl/player/qb_breakdown', methods=['GET'])
 def qb_stat_breakdown():
@@ -538,7 +632,6 @@ def player_game_logs():
                             stadium on stadium.team_id = home_t.id
                         {where_clause}'''
     cursor.execute(player_query)
-
     results = list(cursor.fetchall())
 
     row_indicator = 1
