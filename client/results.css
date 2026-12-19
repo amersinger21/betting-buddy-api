@@ -95,10 +95,17 @@ fieldset {
     border: 2px solid black; 
 }
 
+.top-five-table {
+    width: fit-content;
+}
 .top-five-table th{
     font-size: 12px;
+    white-space: nowrap;
 }
-
+.top-five-table td{
+    font-size: 12px;
+    white-space: nowrap;
+}
 
 .monthly-occurrences {
     border: 2px solid black; 

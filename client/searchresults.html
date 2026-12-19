@@ -88,11 +88,10 @@
                 <th scope="col">Name</th>
                 <th scope="col">Position</th>
                 <th scope="col">Team</th>
-                <th scope="col">Pass Att</th>
-                <th scope="col">Pass Comp</th>
-                <th scope="col">Pass Yards</th>
-                <th scope="col">Pass TD</th>
-                <th scope="col">Longest Pass</th>
+                <th scope="col">Rush Att</th>
+                <th scope="col">Rush Yards</th>
+                <th scope="col">Rush TD</th>
+                <th scope="col">Longest Rush</th>
               </tr>
             </thead>
             <tbody>
@@ -108,11 +107,11 @@
               <th scope="col">Name</th>
               <th scope="col">Position</th>
               <th scope="col">Team</th>
-              <th scope="col">Pass Att</th>
-              <th scope="col">Pass Comp</th>
-              <th scope="col">Pass Yards</th>
-              <th scope="col">Pass TD</th>
-              <th scope="col">Longest Pass</th>
+              <th scope="col">Tgts</th>
+              <th scope="col">Rec</th>
+              <th scope="col">Rec Yards</th>
+              <th scope="col">Rec TD</th>
+              <th scope="col">Longest Rec</th>
             </tr>
           </thead>
           <tbody>
@@ -262,37 +261,8 @@
       </div>
     </div>
 
-    <!-- </div> -->
-      <!-- </div> -->
-      <!-- <div id="second-row">
-        <div id="player-sum-container" class="second">
-          <span class="second-span"><h3>Player Summary</h3></span>
-          <div id="player-sum">
-            <div id="sum-avg" class="player-sum-class"><span class="white-span"><strong>Total</strong></span></div>
-            <div id="sum-home" class="player-sum-class"><span class="white-span"><strong>Home</strong></span></div>
-            <div id="sum-away" class="player-sum-class"><span class="white-span"><strong>Away</strong></span></div>
-          </div>
-        </div>
-        <div id="team-sum" class="second"><span class="second-span"><h3>Team Summary</h3></span></div>
-        <div id="opp-sum" class="second"><span class="second-span"><h3>Opponent Summary</h3></span></div>
-      </div>
-      <div id="third-row">
-        <div id="table-container">
-            <h3>Last 5 Games</h3>
-            <table id="summary-logs" class="paddingBetweenCols">
-            </table>
-        </div>
-        <div id="next-game-container">
-          <h3>Next Game</h3>
-          <div id="next-game">
-            <div id="away-team"></div>
-            <div id="home-team"></div>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <div id="button-container">
+    <!-- <div id="button-container">
       <button type="button" class="next-buttons" id=""><strong>Game Logs</strong></button>
       <button type="button" class="next-buttons" id=""><strong>Player Bet Data</strong></button>
       <button type="button" class="next-buttons" id=""><strong>Team Data</strong></button>
@@ -445,7 +415,17 @@
       `http://129.80.84.210/api/nfl/player/pass_stats/month_year?id=${id}&stat=${stat}&value=${value}&operator=${operator}`
     );
     const betOcurrenceMonthYearData = await betOcurrenceMonthYearResponse.json();
-    console.log(betOcurrenceMonthYearData)
+
+    // Get bet top 5 passing/rushing/receiving
+    const topFivePassResponse = await fetch(`http://129.80.84.210/api/nfl/player/top_five?tag=passing`)
+    const topFivePassData = await topFivePassResponse.json();
+
+    const topFiveRushResponse = await fetch(`http://129.80.84.210/api/nfl/player/top_five?tag=rushing`);
+    const topFiveRushData = await topFiveRushResponse.json();
+
+    const topFiveRecResponse = await fetch(`http://129.80.84.210/api/nfl/player/top_five?tag=receiving`);
+    const topFiveRecData = await topFiveRecResponse.json();
+
 
 
     // located body tag and create div element and then two p elements and pupulate with name / pos / team
@@ -553,7 +533,63 @@
     thirdJan.append(`${betOcurrenceMonthYearData[2024]['count']['Jan']} of ${betOcurrenceMonthYearData[2024]['games']['Jan']} (${betOcurrenceMonthYearData[2024]['percent']['Jan']}%)`)
   
 
+
+    // Top 5 Passing Table
+    const topFivePassing = document.querySelectorAll('.top-five-table')[0];
+    console.log(topFivePassing)
+    for (let i = 1; i <= Object.keys(topFivePassData).length; i++) {
+      const loopObj = topFivePassData[i]
+      const tableRow = document.createElement('tr')
+
+      tableRow.innerHTML = `<td "data-stat" class="center">${loopObj['rank']}</td>
+                            <td "data-stat" class="center">${loopObj['player_name']}</td>
+                            <td "data-stat" class="center">${loopObj['pos']}</td>
+                            <td "data-stat" class="center">${loopObj['team_name']}</td>
+                            <td "data-stat" class="center">${loopObj['att']}</td>
+                            <td "data-stat" class="center">${loopObj['comp']}</td>
+                            <td "data-stat" class="center">${loopObj['yards']}</td>
+                            <td "data-stat" class="center">${loopObj['td']}</td>
+                            <td "data-stat" class="center">${loopObj['lng']}</td>`
+      topFivePassing.appendChild(tableRow)
+    }
+
+    // Top 5 Rushing Table
+    const topFiveRushing = document.querySelectorAll('.top-five-table')[1];
+    for (let i = 1; i <= Object.keys(topFiveRushData).length; i++) {
+      const loopObj = topFiveRushData[i]
+      const tableRow = document.createElement('tr')
+
+      tableRow.innerHTML = `<td "data-stat" class="center">${loopObj['rank']}</td>
+                            <td "data-stat" class="center">${loopObj['player_name']}</td>
+                            <td "data-stat" class="center">${loopObj['pos']}</td>
+                            <td "data-stat" class="center">${loopObj['team_name']}</td>
+                            <td "data-stat" class="center">${loopObj['att']}</td>
+                            <td "data-stat" class="center">${loopObj['yards']}</td>
+                            <td "data-stat" class="center">${loopObj['td']}</td>
+                            <td "data-stat" class="center">${loopObj['lng']}</td>`
+      topFiveRushing.appendChild(tableRow)
+    }
   
+    // Top 5 Receiving Table
+    const topFiveReceiving = document.querySelectorAll('.top-five-table')[2];
+    for (let i = 1; i <= Object.keys(topFiveRecData).length; i++) {
+      const loopObj = topFiveRecData[i]
+      const tableRow = document.createElement('tr')
+
+      tableRow.innerHTML = `<td "data-stat" class="center">${loopObj['rank']}</td>
+                            <td "data-stat" class="center">${loopObj['player_name']}</td>
+                            <td "data-stat" class="center">${loopObj['pos']}</td>
+                            <td "data-stat" class="center">${loopObj['team_name']}</td>
+                            <td "data-stat" class="center">${loopObj['targets']}</td>
+                            <td "data-stat" class="center">${loopObj['rec']}</td>
+                            <td "data-stat" class="center">${loopObj['yards']}</td>
+                            <td "data-stat" class="center">${loopObj['td']}</td>
+                            <td "data-stat" class="center">${loopObj['lng']}</td>`
+      topFiveReceiving.appendChild(tableRow)
+    }
+  
+
+
     // Populate current/past/third Game Log table
     const currentPlayerLogsBody = document.querySelector('#current_logs tbody');
     for (let i = 1; i <= Object.keys(playerGameLogData).length; i++) {
