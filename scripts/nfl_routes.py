@@ -359,7 +359,7 @@ def nfl_top_five_stats():
     connection = create_connection()
     cursor = connection.cursor()
 
-    player_query = f'''SELECT CONCAT(player.first_name, ' ', player.last_name) AS player_name, nfl_games.year, 
+    player_query = f'''SELECT CONCAT(player.first_name, ' ', player.last_name) AS player_name, positions.position, 
                             team.name, {field_dict[tag]}
         FROM {table_dict[tag]}
         JOIN
@@ -368,10 +368,12 @@ def nfl_top_five_stats():
             nfl_games ON nfl_games.id = {table_dict[tag]}.game_id
         JOIN
 	          team ON team.id = {table_dict[tag]}.team_id
+	      JOIN
+	          positions on positions.player_id = {table_dict[tag]}.player_id
         WHERE
             nfl_games.year = 2026
         GROUP BY	
-            player_name, team.name
+            player_name, positions.position
         ORDER BY 
             Yards DESC
         LIMIT 5;'''
