@@ -373,7 +373,7 @@ def nfl_top_five_stats():
         WHERE
             nfl_games.year = 2026
         GROUP BY	
-            player_name, positions.position
+            player_name, positions.position, team.name
         ORDER BY 
             Yards DESC
         LIMIT 5;'''
